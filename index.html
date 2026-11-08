@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A eight-level adventure. Restore lanterns, chase fireflies, craft gifts and bring a night market back to life."
+    />
+    <title>Lantern Market · Small Lights Adventure</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/styles.css?v=0.8.0" />
+  </head>
+  <body>
+    <main class="game-page">
+      <header class="page-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✧</span>
+          <div>
+            <p class="eyebrow">A LITTLE LIGHT GOES A LONG WAY</p>
+            <h1>
+              Lantern Market <span>/</span>
+              <small id="levelTitle">Small Lights Adventure</small>
+            </h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="saveStatus" class="save-status">Ready</span
+          ><button id="journeyButton">
+            Journey <span id="totalStars">0★</span></button
+          ><button id="upgradeButton">
+            Upgrades <span id="coins">0</span> ◈</button
+          ><button id="soundButton" aria-pressed="false">Sound off</button>
+        </div>
+      </header>
+      <div class="game-layout">
+        <section id="gameViewport" class="play-column" aria-label="Game world">
+          <div class="scene-bar">
+            <div>
+              <span class="tiny-star">✦</span
+              ><span id="locationName">LANTERN SQUARE</span
+              ><span id="chapterLabel" class="quiet-label"
+                >CHAPTER 01 / LEVEL 01</span
+              >
+            </div>
+            <div class="scene-actions">
+              <span id="shadowCount" class="shadow-count">Shadows 2</span
+              ><span id="levelClock">00:00</span
+              ><button
+                id="helpButton"
+                class="level-help-button"
+                aria-label="How to play this level"
+                aria-haspopup="dialog"
+                aria-controls="adventureDialog"
+                title="How to play this level"
+              >
+                ?</button
+              ><button
+                id="fullscreenButton"
+                aria-label="Enter fullscreen"
+                aria-pressed="false"
+              >
+                ⤢ Fullscreen
+              </button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <div class="world-view">
+              <canvas
+                id="gameCanvas"
+                width="1120"
+                height="720"
+                tabindex="0"
+                aria-label="Explore with WASD or arrow keys. Hold Shift to sprint. Press E near an object or neighbor."
+                >Canvas support is needed to play.</canvas
+              >
+              <div class="scene-caption">
+                <span class="location-dot"></span
+                ><span id="sceneCaption"
+                  >A quiet evening. A new beginning.</span
+                >
+              </div>
+              <div id="interactionPrompt" class="interaction-prompt" hidden>
+                <kbd>E</kbd><span id="promptText"></span>
+              </div>
+              <div id="pauseOverlay" class="pause-overlay" hidden>
+                <span>✧</span>
+                <h2>A moment of quiet.</h2>
+                <p>Your evening is safe. Take your time.</p>
+                <button id="resumeButton" class="primary">
+                  Back to the square
+                </button>
+              </div>
+              <div class="hotbar-dock">
+                <div class="hotbar-meta">
+                  <span>YOUR POCKETS <b id="capacityText">0 / 9</b></span
+                  ><span id="productCapacity" hidden
+                    >CRAFTED <b id="productTotal">0 / 12</b></span
+                  >
+                </div>
+                <ul
+                  id="inventoryHotbar"
+                  class="inventory-hotbar"
+                  tabindex="-1"
+                  aria-label="Carried ingredients, crafted goods and keepsakes"
+                ></ul>
+              </div>
+            </div>
+          </div>
+          <div class="guidance-bar">
+            <span class="compass" id="compass" aria-hidden="true">➤</span>
+            <p id="guidanceText">Explore the square</p>
+            <button id="pauseButton" aria-pressed="false">
+              Pause <kbd>Esc</kbd>
+            </button>
+          </div>
+          <div class="adventure-hud">
+            <span
+              ><i class="stamina-icon">↗</i> <kbd>SHIFT</kbd> SPRINT
+              <span class="stamina-track"><i id="staminaFill"></i></span></span
+            ><span id="memoryLabel">◇ Memories 0 / 2</span
+            ><span id="paceLabel">Bonus pace 04:00</span>
+          </div>
+          <p id="statusMessage" class="status-message" role="status">
+            Loading the adventure…
+          </p>
+          <div class="controls">
+            <span><kbd>W A S D</kbd> or <kbd>↑ ↓ ← →</kbd> Walk</span
+            ><span><kbd>E</kbd> Interact</span
+            ><span><kbd>I</kbd> Inventory</span><span><kbd>F3</kbd> Debug</span
+            ><span class="session-note">Autosaves in this browser</span>
+          </div>
+        </section>
+        <aside class="sidebar" aria-label="Objectives and stall supplies">
+          <section class="journal-card">
+            <div class="section-heading">
+              <p class="eyebrow" id="journalChapter">A SPARK RETURNS</p>
+              <span id="progressNumber">0%</span>
+            </div>
+            <h2 id="journalTitle">Wake the square.</h2>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Level progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="progressFill"></div>
+            </div>
+            <ol class="objectives" id="objectives"></ol>
+            <button id="continueButton" class="primary continue-button" hidden>
+              Evening complete · Continue →
+            </button>
+          </section>
+          <section id="ordersCard" class="orders-card" hidden>
+            <div class="section-heading">
+              <h2>At the market</h2>
+              <span id="servedCount">0 / 6</span>
+            </div>
+            <div id="orderRows"></div>
+          </section>
+          <section class="satchel-card storage-card" id="storageCard">
+            <div class="section-heading">
+              <h2>At your stall</h2>
+              <span>STORED</span>
+            </div>
+            <div id="storageRows" class="storage-rows"></div>
+          </section>
+          <div class="map-card">
+            <canvas
+              id="miniMap"
+              width="280"
+              height="130"
+              aria-label="Minimap with your location, objectives and worktable"
+            ></canvas>
+            <div>
+              <span><i class="map-you"></i>You</span
+              ><span><i class="map-light"></i>Lantern</span
+              ><span><i class="map-stall"></i>Stall</span>
+            </div>
+          </div>
+          <button id="restartButton" class="restart-button">
+            ↻ Replay this level
+          </button>
+        </aside>
+      </div>
+      <footer>
+        <span>LANTERN MARKET</span
+        ><span>4 chapters · 8 evenings · Countless small lights</span
+        ><span id="footerChapter">A Spark Returns</span>
+      </footer>
+      <noscript>Enable JavaScript to play.</noscript>
+    </main>
+    <dialog
+      id="adventureDialog"
+      class="adventure-dialog"
+      aria-labelledby="dialogTitle"
+    >
+      <div id="dialogContent"></div>
+    </dialog>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
