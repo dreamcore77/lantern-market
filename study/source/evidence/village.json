@@ -1,0 +1,1286 @@
+[
+  {
+    "title": "The Gathering",
+    "location": "Lantern Square",
+    "par": 240,
+    "flies": 0,
+    "serve": 0,
+    "regrow": 12,
+    "outro": "The first light travels from window to window. Beyond the square, a little golden flicker is calling you.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 447,
+        "y": 46,
+        "width": 225,
+        "height": 137,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "planter",
+        "x": 103,
+        "y": 318,
+        "width": 131,
+        "height": 42
+      },
+      {
+        "kind": "planter",
+        "x": 746,
+        "y": 332,
+        "width": 120,
+        "height": 42
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "wall",
+        "x": 317,
+        "y": 436,
+        "width": 26,
+        "height": 145
+      },
+      {
+        "kind": "crates",
+        "x": 707,
+        "y": 534,
+        "width": 66,
+        "height": 56
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 349,
+        "y": 234,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 861,
+        "y": 430,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 233,
+        "y": 601,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 559.5,
+        "y": 200,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "The Firefly Garden",
+    "location": "Whispering Garden",
+    "par": 180,
+    "flies": 5,
+    "serve": 0,
+    "regrow": 12,
+    "outro": "Five fireflies make a little constellation. Piko follows you home, and a familiar scent of tea fills the street.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 420,
+        "y": 60,
+        "width": 230,
+        "height": 110,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "planter",
+        "x": 140,
+        "y": 270,
+        "width": 185,
+        "height": 40
+      },
+      {
+        "kind": "planter",
+        "x": 140,
+        "y": 430,
+        "width": 40,
+        "height": 125
+      },
+      {
+        "kind": "planter",
+        "x": 400,
+        "y": 260,
+        "width": 40,
+        "height": 100
+      },
+      {
+        "kind": "planter",
+        "x": 680,
+        "y": 260,
+        "width": 180,
+        "height": 40
+      },
+      {
+        "kind": "planter",
+        "x": 760,
+        "y": 480,
+        "width": 40,
+        "height": 110
+      },
+      {
+        "kind": "planter",
+        "x": 360,
+        "y": 520,
+        "width": 65,
+        "height": 40
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 349,
+        "y": 234,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 861,
+        "y": 430,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 233,
+        "y": 601,
+        "slot": 0
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 100,
+        "y": 385,
+        "slot": 0
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 370,
+        "y": 225,
+        "slot": 1
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 681,
+        "y": 400,
+        "slot": 2
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 873,
+        "y": 560,
+        "slot": 3
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 450,
+        "y": 655,
+        "slot": 4
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 535,
+        "y": 187,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "A Cup for Nori",
+    "location": "Tea House Courtyard",
+    "par": 300,
+    "flies": 0,
+    "serve": 0,
+    "regrow": 10,
+    "outro": "Nori takes one sip and smiles. “There you are. I thought I had forgotten.” Across the river, Orlo is trying to wake an old machine.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 447,
+        "y": 46,
+        "width": 225,
+        "height": 137,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "planter",
+        "x": 103,
+        "y": 318,
+        "width": 131,
+        "height": 42
+      },
+      {
+        "kind": "planter",
+        "x": 746,
+        "y": 332,
+        "width": 120,
+        "height": 42
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "planter",
+        "x": 275,
+        "y": 330,
+        "width": 110,
+        "height": 42
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 349,
+        "y": 234,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 861,
+        "y": 430,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 233,
+        "y": 601,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 559.5,
+        "y": 200,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "The River of Echoes",
+    "location": "Echo River Gardens",
+    "par": 240,
+    "flies": 3,
+    "serve": 0,
+    "regrow": 12,
+    "outro": "The stones answer in harmony. A path of light crosses the water. For the first time in years, people are coming to the market.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 470,
+        "y": 55,
+        "width": 230,
+        "height": 120,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "wall",
+        "x": 260,
+        "y": 275,
+        "width": 28,
+        "height": 105
+      },
+      {
+        "kind": "wall",
+        "x": 675,
+        "y": 335,
+        "width": 145,
+        "height": 35
+      },
+      {
+        "kind": "wall",
+        "x": 210,
+        "y": 485,
+        "width": 30,
+        "height": 105
+      },
+      {
+        "kind": "water",
+        "x": 470,
+        "y": 55,
+        "width": 230,
+        "height": 120,
+        "name": "Memory House"
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 349,
+        "y": 234,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 861,
+        "y": 430,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 233,
+        "y": 601,
+        "slot": 0
+      },
+      {
+        "kind": "rune",
+        "name": "LEAF",
+        "x": 164,
+        "y": 252,
+        "slot": 0
+      },
+      {
+        "kind": "rune",
+        "name": "MOON",
+        "x": 815,
+        "y": 229,
+        "slot": 1
+      },
+      {
+        "kind": "rune",
+        "name": "STAR",
+        "x": 817,
+        "y": 608,
+        "slot": 2
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 100,
+        "y": 385,
+        "slot": 3
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 370,
+        "y": 225,
+        "slot": 4
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 681,
+        "y": 400,
+        "slot": 5
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 585,
+        "y": 192,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "The Night Market",
+    "location": "Market Promenade",
+    "par": 360,
+    "flies": 0,
+    "serve": 6,
+    "regrow": 8,
+    "outro": "Six visitors leave with something they needed. Nori brings a table, Orlo hangs the lights, and Piko has one last surprise.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 447,
+        "y": 46,
+        "width": 225,
+        "height": 137,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "planter",
+        "x": 103,
+        "y": 318,
+        "width": 131,
+        "height": 42
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 349,
+        "y": 234,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 861,
+        "y": 430,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 233,
+        "y": 601,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 559.5,
+        "y": 200,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "A Thousand Small Lights",
+    "location": "Heartlight Festival",
+    "par": 480,
+    "flies": 5,
+    "serve": 4,
+    "regrow": 7,
+    "outro": "The Heartlight wakes. It never needed one brilliant keeper. It needed a city willing to remember together. And tonight, every window has a light.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 447,
+        "y": 46,
+        "width": 225,
+        "height": 137,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "planter",
+        "x": 103,
+        "y": 318,
+        "width": 131,
+        "height": 42
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 349,
+        "y": 234,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 861,
+        "y": 430,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 233,
+        "y": 601,
+        "slot": 0
+      },
+      {
+        "kind": "heartlight",
+        "name": "The Heartlight",
+        "x": 556,
+        "y": 375,
+        "slot": 0
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 100,
+        "y": 385,
+        "slot": 2
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 370,
+        "y": 225,
+        "slot": 3
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 681,
+        "y": 400,
+        "slot": 4
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 873,
+        "y": 560,
+        "slot": 5
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 450,
+        "y": 655,
+        "slot": 6
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 559.5,
+        "y": 200,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "The Forgotten Orchard",
+    "location": "Moonroot Orchard",
+    "par": 300,
+    "flies": 5,
+    "serve": 0,
+    "regrow": 12,
+    "outro": "The orchard glows again. Above its branches, the old watchtower waits for a signal.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 440,
+        "y": 55,
+        "width": 220,
+        "height": 110,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "planter",
+        "x": 180,
+        "y": 270,
+        "width": 130,
+        "height": 36
+      },
+      {
+        "kind": "planter",
+        "x": 480,
+        "y": 260,
+        "width": 36,
+        "height": 105
+      },
+      {
+        "kind": "planter",
+        "x": 700,
+        "y": 280,
+        "width": 150,
+        "height": 36
+      },
+      {
+        "kind": "planter",
+        "x": 250,
+        "y": 470,
+        "width": 36,
+        "height": 100
+      },
+      {
+        "kind": "planter",
+        "x": 720,
+        "y": 500,
+        "width": 36,
+        "height": 100
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 150,
+        "y": 190,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 845,
+        "y": 390,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 420,
+        "y": 600,
+        "slot": 0
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 100,
+        "y": 385,
+        "slot": 0
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 370,
+        "y": 225,
+        "slot": 1
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 681,
+        "y": 400,
+        "slot": 2
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 873,
+        "y": 560,
+        "slot": 3
+      },
+      {
+        "kind": "firefly",
+        "name": "A wandering firefly",
+        "x": 450,
+        "y": 655,
+        "slot": 4
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 550,
+        "y": 182,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "title": "Dawn at the Watchtower",
+    "location": "The Last Watch",
+    "par": 480,
+    "flies": 0,
+    "serve": 0,
+    "regrow": 6,
+    "outro": "The signal crosses the hills. The shadows retreat, the first birds answer, and Lumenfall finally welcomes the morning.",
+    "blocks": [
+      {
+        "kind": "shop",
+        "x": 66,
+        "y": 58,
+        "width": 225,
+        "height": 127,
+        "name": "Nori’s Tea House"
+      },
+      {
+        "kind": "shop",
+        "x": 440,
+        "y": 55,
+        "width": 220,
+        "height": 110,
+        "name": "Memory House"
+      },
+      {
+        "kind": "shop",
+        "x": 768,
+        "y": 63,
+        "width": 235,
+        "height": 116,
+        "name": "Orlo’s Workshop"
+      },
+      {
+        "kind": "fountain",
+        "x": 511,
+        "y": 280,
+        "width": 90,
+        "height": 70
+      },
+      {
+        "kind": "stall",
+        "x": 490,
+        "y": 501,
+        "width": 174,
+        "height": 102
+      },
+      {
+        "kind": "wall",
+        "x": 180,
+        "y": 290,
+        "width": 150,
+        "height": 28
+      },
+      {
+        "kind": "wall",
+        "x": 685,
+        "y": 290,
+        "width": 150,
+        "height": 28
+      },
+      {
+        "kind": "wall",
+        "x": 280,
+        "y": 440,
+        "width": 28,
+        "height": 105
+      },
+      {
+        "kind": "wall",
+        "x": 775,
+        "y": 445,
+        "width": 28,
+        "height": 110
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 195,
+        "width": 143,
+        "height": 291
+      },
+      {
+        "kind": "water",
+        "x": 953,
+        "y": 568,
+        "width": 143,
+        "height": 128
+      }
+    ],
+    "points": [
+      {
+        "kind": "lamp",
+        "name": "Hearth Lantern",
+        "x": 160,
+        "y": 210,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "River Lantern",
+        "x": 850,
+        "y": 210,
+        "slot": 0
+      },
+      {
+        "kind": "lamp",
+        "name": "Garden Lantern",
+        "x": 480,
+        "y": 590,
+        "slot": 0
+      },
+      {
+        "kind": "signal",
+        "name": "Signal 1",
+        "x": 170,
+        "y": 405,
+        "slot": 0
+      },
+      {
+        "kind": "signal",
+        "name": "Signal 2",
+        "x": 850,
+        "y": 405,
+        "slot": 1
+      },
+      {
+        "kind": "signal",
+        "name": "Signal 3",
+        "x": 545,
+        "y": 230,
+        "slot": 2
+      },
+      {
+        "kind": "heartlight",
+        "name": "The Dawn Beacon",
+        "x": 556,
+        "y": 375,
+        "slot": 3
+      },
+      {
+        "kind": "shop",
+        "name": "Nori’s Tea House",
+        "x": 178.5,
+        "y": 202,
+        "slot": 0
+      },
+      {
+        "kind": "shop",
+        "name": "Memory House",
+        "x": 550,
+        "y": 182,
+        "slot": 1
+      },
+      {
+        "kind": "shop",
+        "name": "Orlo’s Workshop",
+        "x": 885.5,
+        "y": 196,
+        "slot": 2
+      },
+      {
+        "kind": "stall",
+        "name": "Your stall",
+        "x": 576,
+        "y": 628,
+        "slot": 0
+      }
+    ]
+  }
+]

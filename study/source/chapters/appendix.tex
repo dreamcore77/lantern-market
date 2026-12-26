@@ -1,0 +1,51 @@
+% Printed page 29
+\ReportPage{Appendix A\Wtitlemark Reproduction Guide}
+\Wchapter{ch9}{Appendix A\Wtitlemark Reproduction Guide}
+\Wsection{s9x1}{A.1\Wtitlemark Find the study files}{A.1 Find the study files}
+\Wpara{I included the study folder beside this PDF in the submission ZIP. Extract the whole ZIP before running the commands. You can also use the \Wurl{https://github.com/dreamcore77/lantern-market/tree/main/study}{study folder on GitHub}. The submitted copy works without GitHub access.}
+\Wpara{Start PowerShell in the folder containing the PDF or at the root of a downloaded repository. Enter the study folder once. Run the remaining commands from there.}
+\Wlisting
+\Wsource{0.0}{cd study}
+\Wendlisting
+\Wsection{s9x2}{A.2\Wtitlemark Check the archived measurements}{A.2 Check the archived measurements}
+\Wpara{These four checks use the Python 3.12 standard library. The evidence folder includes all seven CSV files and the map definitions. Checking the archived run requires neither a Java installation nor a database.}
+\Wlisting
+\Wsource{0.0}{python audit.py source/evidence}
+\Wsource{0.0}{python analyse.py source/evidence}
+\Wsource{0.0}{python geometry.py source/evidence}
+\Wsource{0.0}{python extra.py source/evidence}
+\Wendlisting
+\Wsubhead{What to compare with the report}
+\Wpara{The audit groups the 4,800 replays into 800 matched setups. In the dark BFS condition, look for 27.15 mean HP and 406 survivors in Table 5-4. The audit also checks the fixed-goal counts and the seven contact traces.}
+\Wpara{For Table 5-6, analyse.py reports the medians for three requests as 803.10 µs for BFS and 878.55 µs for A*. It also compares the two one-request medians and the paired differences.}
+\Wpara{For Table 3-2, geometry.py holds the 13,135 starting cells fixed. The dark means are 25.31 and 21.47. The lit means are 26.47 and 22.68. The script checks the Java field labels in both conditions.}
+\Wpara{For Table 5-8, extra.py separates the 24 longer-route pairs with no time in shelter. Their mean change is +20.83 HP.}
+\EndReportPage
+
+% Printed page 30
+\ReportPage{Appendix A\Wtitlemark Reproduction Guide}
+\Wsection{s9x3}{A.3\Wtitlemark Recover and run the measured build}{A.3 Recover and run the measured build}
+\Wpara{The file desktop.bundle contains the measured Java source, maps and JUnit tests [1, 13]. Git can recover this snapshot locally. Run the clone command once in the study folder. The identifier should match the local commit in reference [1].}
+\Wlisting
+\Wsource{0.0}{git clone -b main desktop.bundle game}
+\Wsource{0.0}{git -C game rev-parse HEAD}
+\Wendlisting
+\Wpara{Use JDK 25 and Maven 3.9 with access to the dependencies in pom.xml. The study switch enables the experiments. Maven writes fresh CSV files to game/target and leaves source/evidence intact.}
+\Wlisting
+\Wsource{0.0}{cd game}
+\Wsource{0.0}{mvn test "-Dstudy=true"}
+\Wsource{0.0}{cd ..}
+\Wsource{0.0}{python audit.py game/target}
+\Wsource{0.0}{python analyse.py game/target}
+\Wsource{0.0}{python geometry.py game/target}
+\Wsource{0.0}{python extra.py game/target}
+\Wendlisting
+\Wpara{The moving outcomes should repeat. Timings depend on the machine and its load. The archived full run in Table 5-10 also enabled rendering and database tests. The study README gives the optional flags and the steps for recreating Figure 4-6.}
+\Wsection{s9x4}{A.4\Wtitlemark Rebuild the report}{A.4 Rebuild the report}
+\Wpara{Edit source/main.tex and the files in source/chapters. The supplied figures are ready for use. The Windows build uses Tectonic, Times New Roman, Consolas and Python with pypdf. The PDF checks also require pdfplumber.}
+\Wlisting
+\Wsource{0.0}{python source/build\WN{95}offline.py}
+\Wsource{0.0}{python check\WN{95}pdf.py}
+\Wendlisting
+\Wpara{The output is source/main.pdf. Check source/main.log for overfull boxes and page overflow after editing. The tables record the archived run and stay fixed when the Java tests run again.}
+\EndReportPage

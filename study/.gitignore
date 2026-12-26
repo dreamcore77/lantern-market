@@ -1,0 +1,8 @@
+game/
+capture/
+__pycache__/
+*.pyc
+plumber.txt
+source/main.pdf
+source/main.log
+source/lantern-wzu-*/

@@ -1,0 +1,38 @@
+% Printed page 3
+\ReportPage{2\Wtitlemark Game Architecture}
+\Wchapter{ch2}{2\Wtitlemark Game Architecture}
+\Wsection{s2x1}{2.1\Wtitlemark One update from input to display}{2.1 One update from input to display}
+\Wpara{The JavaFX desktop edition loads the eight maps from village.json. A map supplies the collision rectangles, lamps, shops and mission targets. Each new evening adds ingredient and page positions. JavaFX handles the controls and renders a 1280 × 720 canvas [1, 3].}
+\Wtarget{tab2-1}\Wtable{Table 2-1}{Where the decisions run in the desktop edition}{4}
+\Wrow{\Cell{4.0}{1}{0}{Component}\Cell{5.9}{1}{0}{Input}\Cell{6.1}{1}{0}{Output}}
+\Wmid
+\Wrow{\Cell{4.0}{0}{0}{Interface}\Cell{5.9}{0}{0}{Key presses, mouse input and the active screen.}\Cell{6.1}{0}{0}{A command or a change of screen.}}
+\Wrow{\Cell{4.0}{0}{0}{Game.tick}\Cell{5.9}{0}{0}{Elapsed time, movement and actions.}\Cell{6.1}{0}{0}{Positions, timers, damage and inventory changes.}}
+\Wrow{\Cell{4.0}{0}{0}{Routes}\Cell{5.9}{0}{0}{Map clearance, active lights and Keeper position.}\Cell{6.1}{0}{0}{The next point for each pursuer.}}
+\Wrow{\Cell{4.0}{0}{0}{Room and Hotbar}\Cell{5.9}{0}{0}{Facing direction, available items and selected slot.}\Cell{6.1}{0}{0}{An indoor interaction or equipment choice.}}
+\Wrow{\Cell{4.0}{0}{0}{Projection and View}\Cell{5.9}{0}{0}{World geometry and camera pose.}\Cell{6.1}{0}{0}{Clipped surfaces, sprites and the display.}}
+\Wrow{\Cell{4.0}{0}{0}{SaveStore}\Cell{5.9}{0}{0}{A snapshot of the run and its profile.}\Cell{6.1}{0}{0}{A recovery file and a MySQL record.}}
+\Wendtable
+\Wsection{s2x2}{2.2\Wtitlemark Simulation time}{2.2 Simulation time}
+\Wpara{A new outdoor run waits for movement or a projectile. Turning the camera alone gives the player time to read the objective. Each animation callback advances the simulation by at most 0.05 seconds. At 110 units per second, ordinary walking covers at most 5.5 units per update. A slow frame can therefore cost simulation time [3].}
+\Wpara{Each shadow strike costs 20 HP. I give the Keeper 1.65 seconds of immunity after a hit and stun the attacker for 1.1 seconds. All shadows share the same limit on how soon they can hurt the Keeper again. Leaving a room gives a separate two seconds of immunity.}
+\Wpara{The stall pauses pursuit while visitors keep moving. Shops pause both clocks. I keep the Keeper outdoors in every pursuit trial so that entering a room cannot interrupt a chase.}
+\EndReportPage
+
+% Printed page 4
+\ReportPage{2\Wtitlemark Game Architecture}
+\Wsection{s2x3}{2.3\Wtitlemark What the camera changes}{2.3 What the camera changes}
+\Wpara{Both views below use the same horizontal direction and Keeper position. The third-person view shows the space behind the character. In first person, the loose page is easier to see. The selected tea and nearby interaction do not change.}
+\Wtarget{fig2-1}\GameFigure{third}{12.9}{Figure 2-1}{The Keeper faces a loose page with tea selected in slot 6.}
+\Wtarget{fig2-2}\GameFigure{first}{12.9}{Figure 2-2}{The held cup appears in the foreground. The same page is ahead.}
+\Wpara{Projection.java maps a lateral displacement x at positive depth d to horizontal pixel 640 + 680x/d. At x = 20 and d = 100 the image falls at pixel 776. Doubling the depth moves it to pixel 708. The camera checks clearance behind the Keeper in four-unit increments. Below 77 units of available space, it hides the character to avoid blocking the view.}
+\EndReportPage
+
+% Printed page 5
+\ReportPage{2\Wtitlemark Game Architecture}
+\Wsection{s2x4}{2.4\Wtitlemark Restoring an evening after a loss}{2.4 Restoring an evening after a loss}
+\Wpara{I collected a page, set the balance to 12 coins, added three leaves and removed the tea. I then let the shadows catch the Keeper and chose retry.}
+\Wtarget{fig2-3}\RouteFigure{lostpagePanels}{14.8}{Figure 2-3}{The enlarged controls show the 12 coins and the retry button.}
+\Wtarget{fig2-4}\RouteFigure{retryPanels}{14.8}{Figure 2-4}{After retry, one page remains. Health, ingredients and tea reset.}
+\Wpara{The profile kept the coins and page. Only the missing page reappeared. Gson serialises the state [4]. The game writes journey.json before the MySQL record [5]. On load, the newer revision wins, with ties going to MySQL.}
+\EndReportPage

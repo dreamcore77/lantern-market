@@ -1,0 +1,176 @@
+% Printed page 18
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wchapter{ch5}{5\Wtitlemark Experiments and Results}
+\Wsection{s5x1}{5.1\Wtitlemark Separating a rule check from a gameplay test}{5.1 Separating a rule check from a gameplay test}
+\Wpara{The first check places the Keeper 16 units south of the Hearth Lantern and activates the outdoor clock. The Keeper stands still without shooting or drinking tea. Each map has a dark condition and a lit condition, with five replays of each. Map 6 receives the charm needed to activate the lamp. A replay ends at defeat or after 1,200 updates of 25 ms.}
+\Wtarget{tab5-1}\Wtable{Table 5-1}{Sixteen stationary conditions, each repeated five times}{3.7}
+\Wrow{\Cell{2.0}{1}{0}{Map}\Cell{2.4}{1}{1}{Enemies}\Cell{4.1}{1}{1}{First hit, dark (s)}\Cell{3.8}{1}{1}{Defeat, dark (s)}\Cell{3.7}{1}{1}{HP at 30 s, lit}}
+\Wmid
+\Wrow{\Cell{2.0}{0}{0}{1}\Cell{2.4}{0}{1}{2}\Cell{4.1}{0}{1}{21.325}\Cell{3.8}{0}{1}{28.025}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{2}\Cell{2.4}{0}{1}{2}\Cell{4.1}{0}{1}{8.100}\Cell{3.8}{0}{1}{14.800}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{3}\Cell{2.4}{0}{1}{3}\Cell{4.1}{0}{1}{8.000}\Cell{3.8}{0}{1}{14.700}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{4}\Cell{2.4}{0}{1}{3}\Cell{4.1}{0}{1}{7.325}\Cell{3.8}{0}{1}{14.025}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{5}\Cell{2.4}{0}{1}{3}\Cell{4.1}{0}{1}{7.425}\Cell{3.8}{0}{1}{14.125}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{6}\Cell{2.4}{0}{1}{3}\Cell{4.1}{0}{1}{7.225}\Cell{3.8}{0}{1}{13.925}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{7}\Cell{2.4}{0}{1}{3}\Cell{4.1}{0}{1}{3.325}\Cell{3.8}{0}{1}{10.025}\Cell{3.7}{0}{1}{100}}
+\Wrow{\Cell{2.0}{0}{0}{8}\Cell{2.4}{0}{1}{3}\Cell{4.1}{0}{1}{3.125}\Cell{3.8}{0}{1}{9.825}\Cell{3.7}{0}{1}{100}}
+\Wendtable
+\Wpara{All five repeats of a condition gave the same first-hit time, elapsed time and final health. There are sixteen distinct conditions and eighty executions. Repetition checks that the result can be reproduced. It adds no new information about how a player moves.}
+\Wsubhead{What this check establishes}
+\Wpara{Protection inside 105 units follows directly from Game.safe. All eight lit cases retained 100 health points, as expected. In darkness the earliest first hit was 3.125 seconds on map 8. The latest was 21.325 seconds on map 1. The maps also differ in geometry, shadow speed and starting distance. This check cannot separate those effects.}
+\Wpara{Chapter 5 therefore uses moving targets and matched conditions for the main comparisons. Its primary outcome is the Keeper’s remaining health after 20 seconds, assigning zero to a defeated Keeper.}
+\EndReportPage
+
+% Printed page 19
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x2}{5.2\Wtitlemark A paired experiment with a moving Keeper}{5.2 A paired experiment with a moving Keeper}
+\Wpara{The study draws 100 starting configurations on each of eight maps. For each configuration, all three planners face the same Keeper with the first lamp off and on. These six replays give 4,800 recorded runs from 800 matched setups. The analysis treats the setup as the unit of comparison.}
+\Wtarget{tab5-2}\Wtable{Table 5-2}{Protocol for one group of six replays}{4}
+\Wrow{\Cell{4.0}{1}{0}{Design choice}\Cell{12.0}{1}{0}{Implementation in PursuitTest.moving}}
+\Wmid
+\Wrow{\Cell{4.0}{0}{0}{Seed}\Cell{12.0}{0}{0}{20261223 + 1000m + i, with map index m from 0 to 7 and case i from 0 to 99.}}
+\Wrow{\Cell{4.0}{0}{0}{Starting cells}\Cell{12.0}{0}{0}{Grid centres clear by 12 units and outside the 109-unit lamp mask. Each shadow starts at least 96 units from the Keeper and 64 units from other shadows.}}
+\Wrow{\Cell{4.0}{0}{0}{Sampling order}\Cell{12.0}{0}{0}{Draw the Keeper, then 12 eligible shadow cells by rejection sampling. Use the first two shadows on maps 1 and 2, the first three elsewhere.}}
+\Wrow{\Cell{4.0}{0}{0}{Control script}\Cell{12.0}{0}{0}{Draw 20 headings uniformly from −π to π. In each second, walk forward for 12 updates of 50 ms, then wait for eight. No sprint, tea, weapons or shops.}}
+\Wrow{\Cell{4.0}{0}{0}{Environment}\Cell{12.0}{0}{0}{Keep the walls, lamps, collision, damage and immunity rules. Remove unrelated interaction markers. The first light is set before movement.}}
+\Wrow{\Cell{4.0}{0}{0}{Stopping rule}\Cell{12.0}{0}{0}{Stop on defeat or update 400. Record health, path length, exposure to shelter, elapsed time and time to first strike.}}
+\Wendtable
+\Wsubhead{Why this is a useful stress test}
+\Wpara{In open space the bot would travel 66 units per second on average. A shadow travels 38 to 49.2. The bot can still double back, stop against a wall or walk into an enemy. It never reacts to a threat. This gives every planner a repeatable opponent, but the result is specific to this movement policy [11].}
+\Wtarget{tab5-3}\Wtable{Table 5-3}{Route checks with the Keeper fixed at the starting cell}{3.0}
+\Wrow{\Cell{2}{1}{0}{Light}\Cell{2.2}{1}{1}{Queries}\Cell{4.2}{1}{1}{Greedy reaches goal}\Cell{3.3}{1}{1}{Greedy stalls}\Cell{4.3}{1}{1}{A* agrees with BFS}}
+\Wmid
+\Wrow{\Cell{2}{0}{0}{Off}\Cell{2.2}{0}{1}{2,200}\Cell{4.2}{0}{1}{1,557 (70.8\WN{37})}\Cell{3.3}{0}{1}{643}\Cell{4.3}{0}{1}{2,200}}
+\Wrow{\Cell{2}{0}{0}{On}\Cell{2.2}{0}{1}{2,200}\Cell{4.2}{0}{1}{1,434 (65.2\WN{37})}\Cell{3.3}{0}{1}{766}\Cell{4.3}{0}{1}{2,200}}
+\Wendtable
+\Wpara{Each shadow contributes one static query per lighting condition. Two maps have two shadows and six have three, giving 100 × (2 × 2 + 6 × 3) = 2,200. A* matched the field distance and chose a first step that reduced it by one in every query. Greedy descent sometimes stalled, but movement of the target can release a stalled shadow.}
+\EndReportPage
+
+% Printed page 20
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x3}{5.3\Wtitlemark Which policy applies the most pressure?}{5.3 Which policy applies the most pressure?}
+\Wpara{In darkness, the Keeper ended with 27.15 HP against BFS and 34.40 against greedy descent. A* left 26.73 HP on average. The difference between the two search methods was small compared with the spread across setups.}
+\Wtarget{tab5-4}\Wtable{Table 5-4}{Moving trials with 800 setups per condition}{3.7}
+\Wrow{\Cell{1.7}{1}{0}{Light}\Cell{2.1}{1}{0}{Policy}\Cell{3.75}{1}{1}{HP, mean ± SD}\Cell{2.7}{1}{1}{Alive / 800}\Cell{1.8}{1}{1}{Unhit}\Cell{3.95}{1}{1}{Hit-free time (s)}}
+\Wmid
+\Wrow{\Cell{1.7}{0}{0}{Off}\Cell{2.1}{0}{0}{BFS}\Cell{3.75}{0}{1}{27.15 ± 33.74}\Cell{2.7}{0}{1}{406}\Cell{1.8}{0}{1}{72}\Cell{3.95}{0}{1}{9.68 ± 5.58}}
+\Wrow{\Cell{1.7}{0}{0}{Off}\Cell{2.1}{0}{0}{Greedy}\Cell{3.75}{0}{1}{34.40 ± 37.81}\Cell{2.7}{0}{1}{459}\Cell{1.8}{0}{1}{133}\Cell{3.95}{0}{1}{10.54 ± 6.12}}
+\Wrow{\Cell{1.7}{0}{0}{Off}\Cell{2.1}{0}{0}{A*}\Cell{3.75}{0}{1}{26.73 ± 34.52}\Cell{2.7}{0}{1}{392}\Cell{1.8}{0}{1}{82}\Cell{3.95}{0}{1}{9.55 ± 5.60}}
+\Wrow{\Cell{1.7}{0}{0}{On}\Cell{2.1}{0}{0}{BFS}\Cell{3.75}{0}{1}{30.85 ± 36.37}\Cell{2.7}{0}{1}{426}\Cell{1.8}{0}{1}{102}\Cell{3.95}{0}{1}{10.09 ± 5.86}}
+\Wrow{\Cell{1.7}{0}{0}{On}\Cell{2.1}{0}{0}{Greedy}\Cell{3.75}{0}{1}{38.45 ± 39.74}\Cell{2.7}{0}{1}{481}\Cell{1.8}{0}{1}{167}\Cell{3.95}{0}{1}{10.97 ± 6.36}}
+\Wrow{\Cell{1.7}{0}{0}{On}\Cell{2.1}{0}{0}{A*}\Cell{3.75}{0}{1}{30.15 ± 36.37}\Cell{2.7}{0}{1}{421}\Cell{1.8}{0}{1}{104}\Cell{3.95}{0}{1}{9.92 ± 5.83}}
+\Wendtable
+\Wnote{Hit-free time is time to first strike, capped at 20 seconds for an unhit Keeper. SD is the sample standard deviation over setups. All runs start with 100 HP.}
+\Wtarget{fig5-1}\RouteFigure{intervals}{15.2}{Figure 5-1}{Positive differences mean that the first condition leaves the Keeper with more HP.}
+\Wpara{The two A* intervals cross zero. The data support a difference between greedy and BFS under this protocol, but they do not establish superiority or equivalence between BFS and A*. With light, 546 of 800 A* and BFS pairs finished with the same HP.}
+\Wnote{For each contrast, 5,000 bootstrap samples draw 100 matched differences with replacement within each map [12]. The bars use the 2.5th and 97.5th percentiles. They describe the sampled setups on these eight maps. No adjustment for multiple comparisons was applied.}
+\EndReportPage
+
+% Printed page 21
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x4}{5.4\Wtitlemark How much the results vary by map}{5.4 How much the results vary by map}
+\Wpara{Greedy pursuit left more health than BFS on every map in darkness. The smallest mean gap was 3.8 HP in Echo River Gardens. The largest was 10.0 in Lantern Square. A* and BFS changed order across maps.}
+\Wtarget{tab5-5}\Wtable{Table 5-5}{Final HP by map, mean ± sample SD across 100 starting setups}{3.2}
+\Wrow{\Cell{1.6}{1}{0}{Map}\Cell{3.6}{1}{1}{BFS, dark}\Cell{3.6}{1}{1}{Greedy, dark}\Cell{3.6}{1}{1}{A*, dark}\Cell{3.6}{1}{1}{BFS, lit}}
+\Wmid
+\Wrow{\Cell{1.6}{0}{0}{1}\Cell{3.6}{0}{1}{41.6 ± 39.2}\Cell{3.6}{0}{1}{51.6 ± 40.6}\Cell{3.6}{0}{1}{40.2 ± 37.6}\Cell{3.6}{0}{1}{42.8 ± 39.5}}
+\Wrow{\Cell{1.6}{0}{0}{2}\Cell{3.6}{0}{1}{42.6 ± 36.3}\Cell{3.6}{0}{1}{49.8 ± 37.8}\Cell{3.6}{0}{1}{45.6 ± 38.3}\Cell{3.6}{0}{1}{46.8 ± 38.4}}
+\Wrow{\Cell{1.6}{0}{0}{3}\Cell{3.6}{0}{1}{30.4 ± 33.9}\Cell{3.6}{0}{1}{38.2 ± 40.2}\Cell{3.6}{0}{1}{30.8 ± 35.1}\Cell{3.6}{0}{1}{36.0 ± 38.3}}
+\Wrow{\Cell{1.6}{0}{0}{4}\Cell{3.6}{0}{1}{28.8 ± 35.5}\Cell{3.6}{0}{1}{32.6 ± 38.3}\Cell{3.6}{0}{1}{29.6 ± 34.8}\Cell{3.6}{0}{1}{35.4 ± 39.0}}
+\Wrow{\Cell{1.6}{0}{0}{5}\Cell{3.6}{0}{1}{22.8 ± 30.6}\Cell{3.6}{0}{1}{28.4 ± 35.5}\Cell{3.6}{0}{1}{24.8 ± 34.5}\Cell{3.6}{0}{1}{28.6 ± 35.6}}
+\Wrow{\Cell{1.6}{0}{0}{6}\Cell{3.6}{0}{1}{17.8 ± 26.3}\Cell{3.6}{0}{1}{26.4 ± 32.4}\Cell{3.6}{0}{1}{15.0 ± 27.8}\Cell{3.6}{0}{1}{21.6 ± 29.4}}
+\Wrow{\Cell{1.6}{0}{0}{7}\Cell{3.6}{0}{1}{16.0 ± 26.4}\Cell{3.6}{0}{1}{21.4 ± 30.8}\Cell{3.6}{0}{1}{14.2 ± 25.6}\Cell{3.6}{0}{1}{17.2 ± 27.7}}
+\Wrow{\Cell{1.6}{0}{0}{8}\Cell{3.6}{0}{1}{17.2 ± 28.3}\Cell{3.6}{0}{1}{26.8 ± 35.1}\Cell{3.6}{0}{1}{13.6 ± 25.4}\Cell{3.6}{0}{1}{18.4 ± 29.5}}
+\Wendtable
+\Wtarget{fig5-2}\RouteFigure{outcomes}{15.3}{Figure 5-2}{A shorter bar means more damage to the moving Keeper. Map names appear in Table 4-1.}
+\Wpara{The Keeper survived against unlit BFS in 68 of 100 trials on map 1 and 35 on map 7. The number of shadows rises from two to three after map 2. Speed and scenery also change. The within-map planner comparisons share these conditions. A direct comparison between map 1 and map 7 cannot attribute the survival difference to a single cause.}
+\EndReportPage
+
+% Printed page 22
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x5}{5.5\Wtitlemark What a planning batch costs}{5.5 What a planning batch costs}
+\Wpara{I forced one refresh per batch, then asked for zero, one, three or twelve next steps from fixed cells. Each planner rebuilds the lamp mask and selects the target. BFS fills a distance field. A* runs a search for each request. I excluded drawing, movement and the scan for each shadow’s nearest cell. Twelve requests test a load beyond the game’s three shadows.}
+\Wtarget{tab5-6}\Wtable{Table 5-6}{Planning time in microseconds, median and 95th percentile}{4}
+\Wrow{\Cell{2.0}{1}{0}{Requests}\Cell{2.35}{1}{1}{BFS median}\Cell{1.95}{1}{1}{BFS p95}\Cell{2.85}{1}{1}{Greedy median}\Cell{2.2}{1}{1}{Greedy p95}\Cell{2.55}{1}{1}{A* median}\Cell{2.1}{1}{1}{A* p95}}
+\Wmid
+\Wrow{\Cell{2.0}{0}{0}{0}\Cell{2.35}{0}{1}{799.25}\Cell{1.95}{0}{1}{962.9}\Cell{2.85}{0}{1}{—}\Cell{2.2}{0}{1}{—}\Cell{2.55}{0}{1}{—}\Cell{2.1}{0}{1}{—}}
+\Wrow{\Cell{2.0}{0}{0}{1}\Cell{2.35}{0}{1}{801.70}\Cell{1.95}{0}{1}{968.0}\Cell{2.85}{0}{1}{783.85}\Cell{2.2}{0}{1}{941.1}\Cell{2.55}{0}{1}{819.15}\Cell{2.1}{0}{1}{1,040.7}}
+\Wrow{\Cell{2.0}{0}{0}{3}\Cell{2.35}{0}{1}{803.10}\Cell{1.95}{0}{1}{965.7}\Cell{2.85}{0}{1}{781.25}\Cell{2.2}{0}{1}{949.4}\Cell{2.55}{0}{1}{878.55}\Cell{2.1}{0}{1}{1,248.7}}
+\Wrow{\Cell{2.0}{0}{0}{12}\Cell{2.35}{0}{1}{798.65}\Cell{1.95}{0}{1}{961.6}\Cell{2.85}{0}{1}{779.10}\Cell{2.2}{0}{1}{945.7}\Cell{2.55}{0}{1}{1,111.65}\Cell{2.1}{0}{1}{2,005.4}}
+\Wendtable
+\Wnote{Each reported cell summarises 800 batches after 400 warm-up batches for that load and policy. Controller order rotates by case. The timer is System.nanoTime on Windows 11, JDK 25 and an AMD Ryzen 7 8845H. Each map contributes 50 dark and 50 lit cases.}
+\Wsubhead{How often the field changes}
+\Wpara{Routes.update resets its refresh timer to 0.24 seconds. With 50 ms updates it first expires on the fifth update, so refreshes are normally 250 ms apart. The Keeper can walk 27.5 units in that time. Lighting a lamp discards the field immediately. The next update builds a new one.}
+\Wsubhead{Where the time goes}
+\Wpara{With one request, BFS took 801.70 µs and greedy descent took 783.85 µs. The gap of 17.85 µs is about 2.2 percent of the BFS median. Both scan the grid for the mask and target, so shared setup appears to account for most of the time. This gap also includes different waypoint logic. I timed the whole batch, so it only approximates the extra cost of filling the field.}
+\Wpara{Across the same 800 paired cases, the median BFS minus greedy difference was 14.40 µs. This gives a similar estimate while comparing the two planners on each start before taking the median.}
+\Wpara{At three requests the medians were 803.10 µs for BFS and 878.55 µs for A*. Sharing saved 75.45 µs per batch on this machine. At twelve requests the saving rose to 313.00 µs.}
+\EndReportPage
+
+% Printed page 23
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x6}{5.6\Wtitlemark Do longer routes also change survival?}{5.6 Do longer routes also change survival?}
+\Wpara{The static and moving tests use the same starting cells here. For each setup, compute the shortest grid distance from each shadow to the initial Keeper cell. Take the minimum over shadows. Subtract the dark minimum from the lit minimum. A positive difference means that the shortest initial approach grew longer, even after allowing a different shadow to become the closest.}
+\Wtarget{tab5-7}\Wtable{Table 5-7}{Paired BFS results grouped by initial route change}{4}
+\Wrow{\Cell{4.05}{1}{0}{Initial minimum}\Cell{1.55}{1}{1}{Pairs}\Cell{2.9}{1}{1}{Extra steps}\Cell{4.15}{1}{1}{Extra hit-free time}\Cell{3.35}{1}{1}{Change in HP}}
+\Wmid
+\Wrow{\Cell{4.05}{0}{0}{Unchanged}\Cell{1.55}{0}{1}{742}\Cell{2.9}{0}{1}{0.00}\Cell{4.15}{0}{1}{+0.11 s}\Cell{3.35}{0}{1}{+1.78}}
+\Wrow{\Cell{4.05}{0}{0}{Longer}\Cell{1.55}{0}{1}{58}\Cell{2.9}{0}{1}{19.43}\Cell{4.15}{0}{1}{+4.19 s}\Cell{3.35}{0}{1}{+28.28}}
+\Wrow{\Cell{4.05}{0}{0}{All pairs}\Cell{1.55}{0}{1}{800}\Cell{2.9}{0}{1}{1.41}\Cell{4.15}{0}{1}{+0.41 s}\Cell{3.35}{0}{1}{+3.70}}
+\Wendtable
+\Wnote{Values are means of lit minus dark within a setup. The overall 95 percent bootstrap interval for the health difference is +2.68 to +4.83 HP. Health increased in 78 pairs, decreased in 14 and stayed the same in 708.}
+\Wsubhead{Two effects of the same switch}
+\Wpara{A lamp changes both the graph and the damage rule. In the 58 longer-route setups, the Keeper spent 3.69 seconds under protection on average. The other 742 averaged 0.53 seconds. This imbalance means the difference between the groups cannot be assigned entirely to route length.}
+\Wtarget{tab5-8}\Wtable{Table 5-8}{Checking the subset with no recorded time in shelter}{4}
+\Wrow{\Cell{5.3}{1}{0}{Shortest initial route}\Cell{1.75}{1}{1}{Pairs}\Cell{4.2}{1}{1}{Mean HP change}\Cell{4.75}{1}{1}{Hit-free time change}}
+\Wmid
+\Wrow{\Cell{5.3}{0}{0}{Unchanged}\Cell{1.75}{0}{1}{654}\Cell{4.2}{0}{1}{+0.06}\Cell{4.75}{0}{1}{−0.02 s}}
+\Wrow{\Cell{5.3}{0}{0}{Longer}\Cell{1.75}{0}{1}{24}\Cell{4.2}{0}{1}{+20.83}\Cell{4.75}{0}{1}{+1.96 s}}
+\Wendtable
+\Wpara{In map 1, case 9, the nearest route grew from 28 to 34 steps. The first strike moved from 9.90 to 10.70 seconds. The Keeper finished with 20 HP in light and zero in darkness. Neither run recorded time inside shelter. This is an illustration. The 24-case subset is small and defined after observing play, so it cannot isolate a causal effect.}
+\EndReportPage
+
+% Printed page 24
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x7}{5.7\Wtitlemark Where a lamp closes a shortest passage}{5.7 Where a lamp closes a shortest passage}
+\Wpara{For this separate map diagnostic the Keeper is fixed at (560, 422). Every map selects (560, 416) as target. For every cell open in darkness, the comparison records whether the light deletes that cell or changes its distance. All surviving cells remained reachable.}
+\Wtarget{tab5-9}\Wtable{Table 5-9}{Effect of the Hearth Lantern with a fixed target}{3.2}
+\Wrow{\Cell{4.35}{1}{0}{Map}\Cell{2.1}{1}{1}{Dark}\Cell{2.2}{1}{1}{Removed}\Cell{2.75}{1}{1}{Unchanged}\Cell{2.0}{1}{1}{Longer}\Cell{2.6}{1}{1}{Max. rise}}
+\Wmid
+\Wrow{\Cell{4.35}{0}{0}{Lantern Square}\Cell{2.1}{0}{1}{1739}\Cell{2.2}{0}{1}{138}\Cell{2.75}{0}{1}{1532}\Cell{2.0}{0}{1}{69}\Cell{2.6}{0}{1}{62}}
+\Wrow{\Cell{4.35}{0}{0}{Whispering Garden}\Cell{2.1}{0}{1}{1694}\Cell{2.2}{0}{1}{106}\Cell{2.75}{0}{1}{1500}\Cell{2.0}{0}{1}{88}\Cell{2.6}{0}{1}{24}}
+\Wrow{\Cell{4.35}{0}{0}{Tea House Courtyard}\Cell{2.1}{0}{1}{1760}\Cell{2.2}{0}{1}{133}\Cell{2.75}{0}{1}{1557}\Cell{2.0}{0}{1}{70}\Cell{2.6}{0}{1}{62}}
+\Wrow{\Cell{4.35}{0}{0}{Echo River Gardens}\Cell{2.1}{0}{1}{1761}\Cell{2.2}{0}{1}{129}\Cell{2.75}{0}{1}{1554}\Cell{2.0}{0}{1}{78}\Cell{2.6}{0}{1}{66}}
+\Wrow{\Cell{4.35}{0}{0}{Market Promenade}\Cell{2.1}{0}{1}{1808}\Cell{2.2}{0}{1}{138}\Cell{2.75}{0}{1}{1601}\Cell{2.0}{0}{1}{69}\Cell{2.6}{0}{1}{62}}
+\Wrow{\Cell{4.35}{0}{0}{Heartlight Festival}\Cell{2.1}{0}{1}{1808}\Cell{2.2}{0}{1}{138}\Cell{2.75}{0}{1}{1601}\Cell{2.0}{0}{1}{69}\Cell{2.6}{0}{1}{62}}
+\Wrow{\Cell{4.35}{0}{0}{Moonroot Orchard}\Cell{2.1}{0}{1}{1730}\Cell{2.2}{0}{1}{63}\Cell{2.75}{0}{1}{1661}\Cell{2.0}{0}{1}{6}\Cell{2.6}{0}{1}{12}}
+\Wrow{\Cell{4.35}{0}{0}{The Last Watch}\Cell{2.1}{0}{1}{1752}\Cell{2.2}{0}{1}{72}\Cell{2.75}{0}{1}{1680}\Cell{2.0}{0}{1}{0}\Cell{2.6}{0}{1}{0}}
+\Wmid
+\Wrow{\Cell{4.35}{0}{0}{All maps}\Cell{2.1}{0}{1}{14,052}\Cell{2.2}{0}{1}{917}\Cell{2.75}{0}{1}{12,686}\Cell{2.0}{0}{1}{449}\Cell{2.6}{0}{1}{66}}
+\Wendtable
+\Wnote{Removed nodes have no lit cost. The maximum rise counts edges. The total row uses the largest increase across the maps. A position on two maps counts twice.}
+\Wsubhead{Why an increase identifies a lost passage}
+\Wpara{Lighting removes nodes without adding edges or moving the goal. If even one old shortest path survives, its cost stays attainable. Conversely, if the cost rises, every old shortest path must have touched the removed set. This test identifies dependence on a group of cells. It does not imply that a single cell disconnects the graph.}
+\Wpara{Of 13,135 retained starts, 449 required a longer route. Whispering Garden lost 106 nodes and lengthened 88 routes. The Last Watch lost 72 nodes with no increases. The largest detour occurred at (448, 176) in Echo River Gardens and added 66 steps. Changing the exclusion radius back to 105 removed that extra cost for the affected starts on this map.}
+\EndReportPage
+
+% Printed page 25
+\ReportPage{5\Wtitlemark Experiments and Results}
+\Wsection{s5x8}{5.8\Wtitlemark Timing and checks on the pursuit trials}{5.8 Timing and checks on the pursuit trials}
+\Wpara{After each hit the Keeper remains immune for 1.65 seconds. When a shadow stayed in contact, the four gaps between five strikes totalled 6.700 seconds at the 25 ms step in Section 5.1 and 6.600 seconds at the 50 ms step in Section 5.2. I therefore compare planners at the same step size. Appendix B gives the contact traces and separate interface checks.}
+\Wtarget{tab5-10}\Wtable{Table 5-10}{JUnit results from the complete Maven run}{4}
+\Wrow{\Cell{4.0}{1}{0}{Test class}\Cell{1.5}{1}{1}{Tests}\Cell{10.5}{1}{0}{Evidence}}
+\Wmid
+\Wrow{\Cell{4.0}{0}{0}{GameTest}\Cell{1.5}{0}{1}{5}\Cell{10.5}{0}{0}{Progress through all eight evenings, combat, storage, regrowth and reachable interactions on 160 layouts.}}
+\Wrow{\Cell{4.0}{0}{0}{RoomTest}\Cell{1.5}{0}{1}{4}\Cell{10.5}{0}{0}{Shop and stall interactions, inventory, visitor service and restored indoor state.}}
+\Wrow{\Cell{4.0}{0}{0}{JourneyTest}\Cell{1.5}{0}{1}{1}\Cell{10.5}{0}{0}{Shortcut, key clearing, back navigation and reading guard.}}
+\Wrow{\Cell{4.0}{0}{0}{MySqlTest}\Cell{1.5}{0}{1}{1}\Cell{10.5}{0}{0}{Restore saved values from the database after deleting only the temporary test copy.}}
+\Wrow{\Cell{4.0}{0}{0}{PursuitTest}\Cell{1.5}{0}{1}{3}\Cell{10.5}{0}{0}{Static path checks, moving replays and planning timings.}}
+\Wrow{\Cell{4.0}{0}{0}{RenderTest}\Cell{1.5}{0}{1}{1}\Cell{10.5}{0}{0}{JavaFX input, actual screen changes and image captures.}}
+\Wrow{\Cell{4.0}{0}{0}{ReportChecksTest}\Cell{1.5}{0}{1}{4}\Cell{10.5}{0}{0}{Paired fields, boundaries and contact timing, stationary trials, fountain navigation and visitor payment.}}
+\Wmid
+\Wrow{\Cell{4.0}{0}{0}{Total}\Cell{1.5}{0}{1}{19}\Cell{10.5}{0}{0}{All enabled. No failures, errors or skipped tests.}}
+\Wendtable
+\Wpara{I checked the Java distance fields against a separate Python implementation on all eight maps. All 50,400 labels matched, including blocked cells. Three runs of the moving study produced identical results in moving.csv. Timing varied across runs, so Table 5-6 uses the archived full run.}
+\Wnote{The campaign and interface tests prepare specific states. They check unlocks and interactions. Only the scripted pursuit replays contribute to the health comparisons.}
+\EndReportPage

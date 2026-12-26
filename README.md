@@ -1,5 +1,19 @@
 # Lantern Market
 
+## Reproduce the report
+
+Open [Appendix A study materials](study/) for the analysis scripts, recorded results, measured Git snapshot, JavaFX captures and editable LaTeX report. Download the whole repository or use the submission ZIP. Both contain a `study` folder. To verify the archived measurements with Python 3.12, start at the repository root and run
+
+```sh
+cd study
+python audit.py source/evidence
+python analyse.py source/evidence
+python geometry.py source/evidence
+python extra.py source/evidence
+```
+
+The [study guide](study/README.md) explains how to rerun the Java experiments and rebuild the PDF.
+
 ## The Book of Memories · JavaFX desktop game
 
 The [desktop project](desktop/) contains the game, map data and JUnit experiments described in the report. See the [desktop guide](desktop/README.md) for controls, saving and Windows packaging.

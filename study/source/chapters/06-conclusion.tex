@@ -1,0 +1,12 @@
+% Printed page 26
+\ReportPage{6\Wtitlemark Conclusion and Future Work}
+\Wchapter{ch6}{6\Wtitlemark Conclusion and Future Work}
+\Wsection{s6x1}{6.1\Wtitlemark Which policy belongs in the game?}{6.1 Which policy belongs in the game?}
+\Wpara{The strongest argument for the shared field is the combination of reliable detours and a predictable cost when several shadows ask for directions. With the target held at its initial cell, greedy descent reached it in 1,557 of 2,200 approaches in darkness and 1,434 of 2,200 with the first lamp on. The other approaches ended at a local minimum. A* and BFS agreed on the optimum distance for all 4,400 queries. Each A* first step reduced the BFS distance by one.}
+\Wpara{With the target moving, the greedy pursuers left the Keeper 7.25 more health points on average in darkness. The corresponding A* difference was −0.43 points. Its 95\WN{37} interval includes zero, so the data leave room for a small advantage in either direction. A claim of equivalence would require an explicit tolerance and an equivalence test.}
+\Wpara{For this game I would keep the four-direction field. At three queries it saved 75.45 microseconds per measured batch over the A* implementation. The difference alone is small. A shared array is also easy to inspect, can answer another query with four lookups and provides a useful diagnostic when a lamp closes a street.}
+\Wsection{s6x2}{6.2\Wtitlemark What the lamp experiment establishes}{6.2 What the lamp experiment establishes}
+\Wpara{Across 800 setups, turning on the lamp increased mean final health by 3.70 points against BFS. The average concealed a large difference between groups. In 58 setups the shortest initial approach lengthened and the Keeper gained 28.28 points on average. In the other 742 the gain was 1.78. The bot also spent time in shelter on some runs, so the size of the detour effect alone remains uncertain.}
+\Wsection{s6x3}{6.3\Wtitlemark A more demanding next test}{6.3 A more demanding next test}
+\Wpara{A follow-up experiment could switch damage protection and path exclusion independently in four test builds. Replaying all four on the same starts would separate the two mechanisms and estimate their interaction. A second bot could seek pages while avoiding nearby shadows. Page completion time and survival together would show whether a less dangerous policy also helps the player make progress.}
+\EndReportPage

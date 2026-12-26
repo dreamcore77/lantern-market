@@ -1,0 +1,124 @@
+\Wprepage{i}
+\Wchapter{abstract}{Abstract}
+\Wpara{When several enemies chase the same player, is it worth building a map of distances to every reachable location? Lantern Market is a JavaFX adventure game in which shadows pursue the Keeper across eight maps of Lumenfall. A lamp can protect the Keeper and close a street to the shadows. These two effects make the game a useful setting for comparing pathfinding methods.}
+\Wpara{The game uses a single breadth-first search (BFS) from the Keeper’s nearest permitted cell. A controlled comparison replaces this field with either greedy descent or a separate A* search for each shadow. For each of 800 randomly generated starting configurations, the Keeper repeats one movement script under three pursuit policies and two lighting conditions. The resulting 4,800 replays measure health after 20 seconds, time to first hit and survival. A separate benchmark measures the time to refresh the field and request directions.}
+\Wpara{In darkness, average final health was 27.15 points against BFS, 34.40 against greedy descent and 26.73 against A*. The paired difference between greedy descent and BFS was 7.25 points, with a 95\WN{37} bootstrap interval from 5.83 to 8.73. The corresponding interval for A* ranged from −2.00 to 1.13 points. BFS and A* agreed on all 4,400 initial shortest distances. With three requests, their median planning times were 803.10 and 878.55 microseconds respectively.}
+\Wpara{Lighting the first lamp raised average health against BFS by 3.70 points. The gain averaged 28.28 points in the 58 setups where the shortest initial approach became longer. Time spent under protection also varied, so the comparison cannot attribute the full gain to the detour. The results support keeping the shared field for this game’s small groups of pursuers. They describe a scripted moving Keeper and do not estimate human survival probabilities.}
+\Wgap{14pt}\hbox{\Wboldtext Keywords\hskip10pt\Wtext\Wkeywords}
+\Wgap{9pt}\hbox{\Wboldtext GitHub repository\hskip10pt\Wtext\Wurl{https://github.com/dreamcore77/lantern-market}{https://github.com/dreamcore77/lantern-market}}
+\Wgap{7pt}\hbox{\Wboldtext Study files\hskip10pt\Wtext\Wurl{https://github.com/dreamcore77/lantern-market/tree/main/study}{Scripts, data and report source}\hskip6pt\Wtext (also in the submission ZIP)}
+\Wpageend
+\Wprepage{ii}
+\Wtarget{cont}
+\Woutline{1}{Table of Contents}{cont}
+\Wheadingline{Table of Contents}
+\Wtoc{1}{abstract}{Abstract}{i}
+\Wtoc{1}{figlist}{List of Figures}{iv}
+\Wtoc{1}{tablist}{List of Tables}{v}
+\Wtoc{1}{ch1}{1\Wtitlemark Introduction}{1}
+\Wtoc{2}{s1x1}{1.1\Wtitlemark One lamp changes two decisions}{1}
+\Wtoc{2}{s1x2}{1.2\Wtitlemark The programming problem}{1}
+\Wtoc{2}{s1x3}{1.3\Wtitlemark Questions and criteria for success}{2}
+\Wtoc{1}{ch2}{2\Wtitlemark Game Architecture}{3}
+\Wtoc{2}{s2x1}{2.1\Wtitlemark One update from input to display}{3}
+\Wtoc{2}{s2x2}{2.2\Wtitlemark Simulation time}{3}
+\Wtoc{2}{s2x3}{2.3\Wtitlemark What the camera changes}{4}
+\Wtoc{2}{s2x4}{2.4\Wtitlemark Restoring an evening after a loss}{5}
+\Wtoc{1}{ch3}{3\Wtitlemark Game AI and Search}{6}
+\Wtoc{2}{s3x1}{3.1\Wtitlemark One distance field for many shadows}{6}
+\Wtoc{2}{s3x2}{3.2\Wtitlemark Turning the village into a graph}{6}
+\Wtoc{2}{s3x3}{3.3\Wtitlemark What the queue guarantees}{7}
+\Wtoc{2}{s3x4}{3.4\Wtitlemark Why one shortest route grows by 46 steps}{8}
+\Wtoc{2}{s3x5}{3.5\Wtitlemark Grid connectivity and the edge of a lamp}{9}
+\Wtoc{2}{s3x6}{3.6\Wtitlemark Why the two radii differ}{9}
+\Wtoc{2}{s3x7}{3.7\Wtitlemark How a shadow chooses its next move}{10}
+\Wtoc{2}{s3x8}{3.8\Wtitlemark Visitor transitions and duplicate orders}{11}
+\Wtoc{2}{s3x9}{3.9\Wtitlemark Priority rules for the objective arrow}{12}
+\Wtoc{2}{s3x10}{3.10\Wtitlemark Two alternatives to a shared field}{13}
+\Wtoc{2}{s3x11}{3.11\Wtitlemark How the comparison isolates the planner}{14}
+\Wpageend
+\Wprepage{iii}
+\Wtarget{cont2}
+\Wheadingline{Table of Contents (continued)}
+\Wtoc{1}{ch4}{4\Wtitlemark Pursuit in the Campaign}{15}
+\Wtoc{2}{s4x1}{4.1\Wtitlemark How the eight maps change the chase}{15}
+\Wtoc{2}{s4x2}{4.2\Wtitlemark Shelter and the timing of a light}{16}
+\Wtoc{2}{s4x3}{4.3\Wtitlemark When a charm changes the route}{17}
+\Wtoc{1}{ch5}{5\Wtitlemark Experiments and Results}{18}
+\Wtoc{2}{s5x1}{5.1\Wtitlemark Separating a rule check from a gameplay test}{18}
+\Wtoc{2}{s5x2}{5.2\Wtitlemark A paired experiment with a moving Keeper}{19}
+\Wtoc{2}{s5x3}{5.3\Wtitlemark Which policy applies the most pressure?}{20}
+\Wtoc{2}{s5x4}{5.4\Wtitlemark How much the results vary by map}{21}
+\Wtoc{2}{s5x5}{5.5\Wtitlemark What a planning batch costs}{22}
+\Wtoc{2}{s5x6}{5.6\Wtitlemark Do longer routes also change survival?}{23}
+\Wtoc{2}{s5x7}{5.7\Wtitlemark Where a lamp closes a shortest passage}{24}
+\Wtoc{2}{s5x8}{5.8\Wtitlemark Timing and checks on the pursuit trials}{25}
+\Wtoc{1}{ch6}{6\Wtitlemark Conclusion and Future Work}{26}
+\Wtoc{2}{s6x1}{6.1\Wtitlemark Which policy belongs in the game?}{26}
+\Wtoc{2}{s6x2}{6.2\Wtitlemark What the lamp experiment establishes}{26}
+\Wtoc{2}{s6x3}{6.3\Wtitlemark A more demanding next test}{26}
+\Wtoc{1}{ch7}{References}{27}
+\Wtoc{1}{ch8}{Acknowledgements}{28}
+\Wtoc{1}{ch9}{Appendix A\Wtitlemark Reproduction Guide}{29}
+\Wtoc{2}{s9x1}{A.1\Wtitlemark Find the study files}{29}
+\Wtoc{2}{s9x2}{A.2\Wtitlemark Check the archived measurements}{29}
+\Wtoc{2}{s9x3}{A.3\Wtitlemark Recover and run the measured build}{30}
+\Wtoc{2}{s9x4}{A.4\Wtitlemark Rebuild the report}{30}
+\Wtoc{1}{ch10}{Appendix B\Wtitlemark Additional Checks}{31}
+\Wtoc{2}{s10x1}{B.1\Wtitlemark Damage thresholds and numerical timing}{31}
+\Wtoc{2}{s10x2}{B.2\Wtitlemark When a direction is insufficient}{32}
+\Wtoc{2}{s10x3}{B.3\Wtitlemark A failed shortcut and its regression test}{33}
+\Wpageend
+\Wprepage{iv}
+\Wtarget{figlist}
+\Woutline{1}{List of Figures}{figlist}
+\Wheadingline{List of Figures}
+\Wtoc{2}{fig1-1}{1-1\Wtitlemark Shelter in the opening story}{1}
+\Wtoc{2}{fig1-2}{1-2\Wtitlemark The first decision in Lantern Square}{2}
+\Wtoc{2}{fig2-1}{2-1\Wtitlemark Third-person view of the square}{4}
+\Wtoc{2}{fig2-2}{2-2\Wtitlemark First-person view from the same position}{4}
+\Wtoc{2}{fig2-3}{2-3\Wtitlemark Defeat with progress retained}{5}
+\Wtoc{2}{fig2-4}{2-4\Wtitlemark State after choosing retry}{5}
+\Wtoc{2}{fig3-1}{3-1\Wtitlemark A shadow outside the light}{6}
+\Wtoc{2}{fig3-2}{3-2\Wtitlemark A shortest route before and after lighting}{8}
+\Wtoc{2}{fig3-3}{3-3\Wtitlemark Priority of shadow behaviours}{10}
+\Wtoc{2}{fig3-4}{3-4\Wtitlemark Visitor states at the stall}{11}
+\Wtoc{2}{fig3-5}{3-5\Wtitlemark Mira at the counter}{11}
+\Wtoc{2}{fig3-6}{3-6\Wtitlemark Guide before crafting}{12}
+\Wtoc{2}{fig3-7}{3-7\Wtitlemark Guide after crafting}{12}
+\Wtoc{2}{fig4-1}{4-1\Wtitlemark An unlit Hearth Lantern}{15}
+\Wtoc{2}{fig4-2}{4-2\Wtitlemark The first evening’s inventory}{16}
+\Wtoc{2}{fig4-3}{4-3\Wtitlemark Nori’s trade and delivery options}{16}
+\Wtoc{2}{fig4-4}{4-4\Wtitlemark Wrong rune choice}{16}
+\Wtoc{2}{fig4-5}{4-5\Wtitlemark Correct rune sequence}{16}
+\Wtoc{2}{fig4-6}{4-6\Wtitlemark A lamp without a charm}{17}
+\Wtoc{2}{fig4-7}{4-7\Wtitlemark The third signal at the watchtower}{17}
+\Wtoc{2}{fig5-1}{5-1\Wtitlemark Health differences within the same setup}{20}
+\Wtoc{2}{fig5-2}{5-2\Wtitlemark Average health by pursuer and map in darkness}{21}
+\Wtoc{2}{figB-1}{B-1\Wtitlemark Walking directly into the fountain}{32}
+\Wtoc{2}{figB-2}{B-2\Wtitlemark The western detour to Memory House}{32}
+\Wtoc{2}{figB-3}{B-3\Wtitlemark Journey opened by the M key}{33}
+\Wpageend
+\Wprepage{v}
+\Wtarget{tablist}
+\Woutline{1}{List of Tables}{tablist}
+\Wheadingline{List of Tables}
+\Wtoc{2}{tab1-1}{1-1\Wtitlemark Research questions and the evidence used to answer them}{2}
+\Wtoc{2}{tab2-1}{2-1\Wtitlemark Where the decisions run in the desktop edition}{3}
+\Wtoc{2}{tab3-1}{3-1\Wtitlemark Lantern Square distances to the target at (560, 416)}{7}
+\Wtoc{2}{tab3-2}{3-2\Wtitlemark Mean distance to (560, 416) with the Hearth Lantern off and lit}{9}
+\Wtoc{2}{tab3-3}{3-3\Wtitlemark A local minimum on the north side of the fountain}{13}
+\Wtoc{2}{tab3-4}{3-4\Wtitlemark Work performed by each policy}{14}
+\Wtoc{2}{tab4-1}{4-1\Wtitlemark Pursuers and lamp requirements on the eight maps}{15}
+\Wtoc{2}{tab5-1}{5-1\Wtitlemark Sixteen stationary conditions, each repeated five times}{18}
+\Wtoc{2}{tab5-2}{5-2\Wtitlemark Protocol for one group of six replays}{19}
+\Wtoc{2}{tab5-3}{5-3\Wtitlemark Route checks with the Keeper fixed at the starting cell}{19}
+\Wtoc{2}{tab5-4}{5-4\Wtitlemark Moving trials with 800 setups per condition}{20}
+\Wtoc{2}{tab5-5}{5-5\Wtitlemark Final HP by map, mean ± sample SD across 100 starting setups}{21}
+\Wtoc{2}{tab5-6}{5-6\Wtitlemark Planning time in microseconds, median and 95th percentile}{22}
+\Wtoc{2}{tab5-7}{5-7\Wtitlemark Paired BFS results grouped by initial route change}{23}
+\Wtoc{2}{tab5-8}{5-8\Wtitlemark Checking the subset with no recorded time in shelter}{23}
+\Wtoc{2}{tab5-9}{5-9\Wtitlemark Effect of the Hearth Lantern with a fixed target}{24}
+\Wtoc{2}{tab5-10}{5-10\Wtitlemark JUnit results from the complete Maven run}{25}
+\Wtoc{2}{tabB-1}{B-1\Wtitlemark One shadow in continuous contact with a stationary Keeper}{31}
+\Wpageend

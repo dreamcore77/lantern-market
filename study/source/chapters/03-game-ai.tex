@@ -1,0 +1,133 @@
+% Printed page 6
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wchapter{ch3}{3\Wtitlemark Game AI and Search}
+\Wsection{s3x1}{3.1\Wtitlemark One distance field for many shadows}{3.1 One distance field for many shadows}
+\Wpara{Every shadow pursues the same Keeper. Searching outward from the target lets one breadth-first search (BFS) answer many shortest-path queries [6, 7]. The game stores an integer at each grid cell. A shadow chooses a neighbouring cell with a smaller value when it reaches a waypoint.}
+\Wtarget{fig3-1}\Wdetailfigure{safe3}{14.3}{Figure 3-1}{One lamp is lit. The enlarged indicator confirms that the Keeper is protected.}
+\Wsection{s3x2}{3.2\Wtitlemark Turning the village into a graph}{3.2 Turning the village into a graph}
+\Wpara{Routes samples a 70 by 45 grid at a spacing of 16 world units. A cell is open if its centre clears the village boundary and the obstacles with a nine-unit margin. A lit lamp excludes nodes within 109 units. The search starts at the permitted cell nearest to the Keeper, even if the Keeper is inside a light.}
+\Wpara{Every legal horizontal or vertical move costs one step. The field measures the number of such moves to the target. An enemy can still finish with a direct approach. The field is a guide to movement, and its cost alone cannot predict a hit time.}
+\EndReportPage
+
+% Printed page 7
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x3}{3.3\Wtitlemark What the queue guarantees}{3.3 What the queue guarantees}
+\Wpara{The initial value −1 means blocked. The value 3,150 marks an available cell the search has yet to reach. This sentinel is larger than the longest possible simple path on a 3,150-cell graph. The start receives zero and enters the queue first. The core of Routes.rebuild follows [1].}
+\Wlisting
+\Wsource{0.0}{cost[start] = 0;}
+\Wsource{0.0}{queue[0] = start;}
+\Wsource{0.0}{int end = 1;}
+\Wsource{0.0}{for (int i = 0; i < end; i++) \WN{123}}
+\Wsource{2.2}{int p = queue[i];}
+\Wsource{2.2}{for (int step : STEP) if (cost[p + step] == SIZE) \WN{123}}
+\Wsource{4.4}{cost[p + step] = cost[p] + 1;}
+\Wsource{4.4}{queue[end++] = p + step;}
+\Wsource{2.2}{\WN{125}}
+\Wsource{0.0}{\WN{125}}
+\Wendlisting
+\Wpara{The queue visits cells in nondecreasing distance. If the first label assigned to a cell were too large, a shorter path would have reached a predecessor in an earlier layer. That predecessor would already have labelled the cell. The contradiction proves that the first label is optimal for the current unweighted grid [6].}
+\Wtarget{tab3-1}\Wtable{Table 3-1}{Lantern Square distances to the target at (560, 416)}{3.0}
+\Wrow{\Cell{3.6}{1}{0}{Position}\Cell{2.4}{1}{1}{Dark}\Cell{3.0}{1}{1}{Hearth lit}\Cell{7}{1}{0}{Interpretation}}
+\Wmid
+\Wrow{\Cell{3.6}{0}{0}{(560, 416)}\Cell{2.4}{0}{1}{0}\Cell{3.0}{0}{1}{0}\Cell{7}{0}{0}{Search origin}}
+\Wrow{\Cell{3.6}{0}{0}{(560, 384)}\Cell{2.4}{0}{1}{2}\Cell{3.0}{0}{1}{2}\Cell{7}{0}{0}{Two steps south}}
+\Wrow{\Cell{3.6}{0}{0}{(560, 256)}\Cell{2.4}{0}{1}{18}\Cell{3.0}{0}{1}{18}\Cell{7}{0}{0}{Route around the fountain}}
+\Wrow{\Cell{3.6}{0}{0}{(352, 240)}\Cell{2.4}{0}{1}{24}\Cell{3.0}{0}{1}{Excluded}\Cell{7}{0}{0}{Lamp covers the node}}
+\Wrow{\Cell{3.6}{0}{0}{(352, 112)}\Cell{2.4}{0}{1}{32}\Cell{3.0}{0}{1}{78}\Cell{7}{0}{0}{Original passage closed}}
+\Wrow{\Cell{3.6}{0}{0}{(896, 560)}\Cell{2.4}{0}{1}{30}\Cell{3.0}{0}{1}{30}\Cell{7}{0}{0}{Same cost in both fields}}
+\Wendtable
+\Wpara{A newly labelled cell cannot enter the queue twice. Four neighbour probes per visited cell give linear work in the graph size and the arrays use linear space. The outer border cannot enter the queue because the map requires clearance there. That invariant keeps the neighbour indices in range.}
+\EndReportPage
+
+% Printed page 8
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x4}{3.4\Wtitlemark Why one shortest route grows by 46 steps}{3.4 Why one shortest route grows by 46 steps}
+\Wpara{The Keeper stands at (560, 422). The nearest open node is six units north at (560, 416). The shadow starts at (352, 112), about 122 units from the lamp. The start and goal remain legal in both conditions. What changes is the passage beside Memory House.}
+\Wtarget{fig3-2}\RouteFigure{routes}{15.6}{Figure 3-2}{The blue route takes 32 steps. The orange route uses 78 and goes around the tea house.}
+\Wpara{In darkness, the shadow can turn east through the gap. After lighting, that corridor no longer connects to the route south. The first step goes west. Both paths join near the fountain. The difference is 46 edges, or 736 world units on the grid.}
+\Wsubhead{How to reproduce the trace}
+\Wpara{From the starting cell, inspect east, west, south and north, in that order. Choose the first neighbour whose cost is one lower. Stop at cost zero. Other paths can tie. The diagram shows one shortest path for each field. Section 5.7 repeats the comparison for every eligible start on all eight maps.}
+\EndReportPage
+
+% Printed page 9
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x5}{3.5\Wtitlemark Grid connectivity and the edge of a lamp}{3.5 Grid connectivity and the edge of a lamp}
+\Wpara{Four equal-cost directions make a queue sufficient. A diagonal of length 16 times the square root of two would cost more than an axial step. Giving both a cost of one would favour diagonals in world distance. To quantify the trade-off, an independent implementation also used eight directions and Dijkstra’s algorithm [8]. It allowed a diagonal only if both adjoining axial cells were open.}
+\Wtarget{tab3-2}\Wtable{Table 3-2}{Mean distance to (560, 416) with the Hearth Lantern off and lit}{4.5}
+\Wrow{\Cell{5.7}{1}{0}{Allowed directions}\Cell{3.1}{1}{1}{Common starts}\Cell{3.6}{1}{1}{Lamp off}\Cell{3.6}{1}{1}{Lamp lit}}
+\Wmid
+\Wrow{\Cell{5.7}{0}{0}{Four, axial only}\Cell{3.1}{0}{1}{13,135}\Cell{3.6}{0}{1}{25.31}\Cell{3.6}{0}{1}{26.47}}
+\Wrow{\Cell{5.7}{0}{0}{Eight, including diagonals}\Cell{3.1}{0}{1}{13,135}\Cell{3.6}{0}{1}{21.47}\Cell{3.6}{0}{1}{22.68}}
+\Wendtable
+\Wnote{Distances are in grid units of 16 world units. I used the same starting cells on all eight maps in both conditions. In darkness a route can cross the area that the lit lamp excludes.}
+\Wpara{With the Hearth Lantern lit and the 109-unit exclusion in force, diagonal moves cut mean distance from 26.47 to 22.68 grid units, a reduction of 14.3 percent. A controller that uses these shorter paths would also need to check wall clearance during diagonal movement.}
+\Wsection{s3x6}{3.6\Wtitlemark Why the two radii differ}{3.6 Why the two radii differ}
+\Wpara{I use 105 units for the Keeper’s protection and 109 for the planner. The extra four units leave room for a straight step to pass closer to the lamp than either endpoint. For a 16-unit edge with both ends outside radius R, the closest interior approach is bounded below by the square root of (R² − 8²). For R = 109 the bound is 108.71 units.}
+\Wpara{I checked whether the extra clearance mattered on these maps. Neither radius allowed an axial edge to cross the protected circle. Raising the radius from 105 to 109 excluded 917 cells instead of 855 and lengthened 78 routes from retained starts, all on map 4. On these maps I could reduce the radius to 105 without introducing a crossing on the grid.}
+\EndReportPage
+
+% Printed page 10
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x7}{3.7\Wtitlemark How a shadow chooses its next move}{3.7 How a shadow chooses its next move}
+\Wpara{I choose a shadow’s next action on each update. I check for removal and stun before deciding whether it should retreat, approach the Keeper directly or follow a waypoint. Figure 3-3 shows the order of the checks in Game.tick, Game.combat and Routes.move [1, 2]. The first matching rule wins.}
+\Wtarget{fig3-3}\RouteFigure{shadow}{15.65}{Figure 3-3}{The first matching condition selects a mode. Only removal ends the cycle.}
+\Wpara{A stunned shadow skips movement and contact. Otherwise, a shadow in light retreats towards the nearest permitted cell at 115 units per second. A shadow within 60 units can approach the Keeper directly when the path is clear and the Keeper is exposed. All remaining cases use grid guidance.}
+\Wpara{Ordinary speed is 38 + 1.6 times the zero-based evening index, giving 38 to 49.2 units per second. A proposed move into the 105-unit circle is rejected unless the shadow is already fleeing. Close pursuit therefore uses a continuous check in addition to the grid mask.}
+\EndReportPage
+
+% Printed page 11
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x8}{3.8\Wtitlemark Visitor transitions and duplicate orders}{3.8 Visitor transitions and duplicate orders}
+\Wpara{A visitor’s position, waiting timer and departure flag implement three observable modes. This is a finite-state abstraction of the service rules [2, 9]. In the Java code, the test for readiness is x ≤ 671 with the departure flag clear. A visitor can remain near the counter and still be ineligible for another sale.}
+\Wtarget{fig3-4}\RouteFigure{visitor}{15.7}{Figure 3-4}{A timeout changes the pending order. Payment starts a departure.}
+\Wtarget{fig3-5}\Wpanelview{service2}{11.8}{Figure 3-5}{Mira requests tea. A successful sale pays three glowcoins.}
+\Wpara{Starting at x = 908 and moving 95 units per second, the visitor reaches x = 670.5 after 100 updates of 0.025 seconds. Two consecutive calls to serve consumed one tea and credited three coins once. Setting the flag during the first transaction protects the second call, even before the visitor visibly moves.}
+\EndReportPage
+
+% Printed page 12
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x9}{3.9\Wtitlemark Priority rules for the objective arrow}{3.9 Priority rules for the objective arrow}
+\Wpara{On the sixth evening, lighting any lamp consumes a charm. Without ingredients the guide requests an Emberleaf. After one leaf it requests Glowshards. When the test placed two shards beside the leaf in storage, the destination changed to the workbench’s building.}
+\Wtarget{fig3-6}\Wpanelview{gathered}{11.1}{Figure 3-6}{The destination reads “Your stall” at 207 m. The nearby E prompt is the Heartlight.}
+\Wtarget{fig3-7}\Wpanelview{forlamp}{11.1}{Figure 3-7}{The destination changes to “Hearth Lantern” at 283 m with a charm in slot 8.}
+\Wpara{The test invoked crafting directly to keep the camera fixed. Filling the satchel then restored the stall as the destination despite the available charm. The gold arrow recommends an objective according to the ordered rules. The E prompt identifies a nearby object and can legitimately point elsewhere.}
+\EndReportPage
+
+% Printed page 13
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x10}{3.10\Wtitlemark Two alternatives to a shared field}{3.10 Two alternatives to a shared field}
+\Wsubhead{Greedy descent}
+\Wpara{A shadow at cell p computes the Manhattan distance h to the target. It chooses the legal neighbour with the smallest strictly lower h. Ties follow east, west, south and north. If no neighbour improves h, the shadow stays put until the target changes or direct pursuit becomes possible. This is a local policy with no frontier or backtracking.}
+\Wtarget{tab3-3}\Wtable{Table 3-3}{A local minimum on the north side of the fountain}{4}
+\Wrow{\Cell{3.3}{1}{0}{Cell}\Cell{3.2}{1}{1}{Manhattan h}\Cell{3.0}{1}{0}{Grid status}\Cell{6.5}{1}{0}{Consequence}}
+\Wmid
+\Wrow{\Cell{3.3}{0}{0}{(560, 256)}\Cell{3.2}{0}{1}{10}\Cell{3.0}{0}{0}{Open}\Cell{6.5}{0}{0}{Start above the fountain.}}
+\Wrow{\Cell{3.3}{0}{0}{(560, 272)}\Cell{3.2}{0}{1}{9}\Cell{3.0}{0}{0}{Blocked}\Cell{6.5}{0}{0}{The only improving move fails.}}
+\Wrow{\Cell{3.3}{0}{0}{(576, 256)}\Cell{3.2}{0}{1}{11}\Cell{3.0}{0}{0}{Open}\Cell{6.5}{0}{0}{An eastward detour is possible.}}
+\Wrow{\Cell{3.3}{0}{0}{(544, 256)}\Cell{3.2}{0}{1}{11}\Cell{3.0}{0}{0}{Open}\Cell{6.5}{0}{0}{A westward detour is possible.}}
+\Wrow{\Cell{3.3}{0}{0}{(560, 240)}\Cell{3.2}{0}{1}{11}\Cell{3.0}{0}{0}{Open}\Cell{6.5}{0}{0}{Moving north increases h.}}
+\Wendtable
+\Wpara{The goal is (560, 416). The first move of every valid path increases h. BFS still reports 18 steps in the dark field. This example predicts a specific failure of a rule that refuses to take a temporary step away from the target.}
+\Wsubhead{A* for each shadow}
+\Wpara{A* orders a priority queue by f = g + h, where g is distance already travelled [10]. Manhattan distance is a lower bound because each legal edge changes only one coordinate by one cell. It is also consistent, since h changes by at most one along any edge. Removing the goal from the queue therefore gives an optimal cost on the fixed graph.}
+\Wpara{The implementation breaks equal f values by larger g and then smaller cell index. It returns the first step of the chosen route. Different optimal first steps can matter when a new target arrives before either route has finished.}
+\EndReportPage
+
+% Printed page 14
+\ReportPage{3\Wtitlemark Game AI and Search}
+\Wsection{s3x11}{3.11\Wtitlemark How the comparison isolates the planner}{3.11 How the comparison isolates the planner}
+\Wpara{The benchmark keeps the Java movement code shared. Two package-level methods separate the work of rebuilding distance information and choosing the next waypoint. The desktop game constructs Routes. Only the test suite constructs Greedy or AStar. They inherit the same target projection, obstacle handling, speed, stun and contact checks.}
+\Wtarget{tab3-4}\Wtable{Table 3-4}{Work performed by each policy}{4}
+\Wrow{\Cell{3.3}{1}{0}{Operation}\Cell{4.2}{1}{0}{Shared BFS}\Cell{4.0}{1}{0}{Greedy}\Cell{4.5}{1}{0}{Per-shadow A*}}
+\Wmid
+\Wrow{\Cell{3.3}{0}{0}{Refresh}\Cell{4.2}{0}{0}{Build mask and fill one field.}\Cell{4.0}{0}{0}{Build mask and store goal.}\Cell{4.5}{0}{0}{Build mask and store goal.}}
+\Wrow{\Cell{3.3}{0}{0}{At a waypoint}\Cell{4.2}{0}{0}{Read up to four adjacent costs.}\Cell{4.0}{0}{0}{Compare up to four heuristic values.}\Cell{4.5}{0}{0}{Search from this cell to the stored goal.}}
+\Wrow{\Cell{3.3}{0}{0}{Obstacle detour}\Cell{4.2}{0}{0}{Can increase h.}\Cell{4.0}{0}{0}{Stops at a local minimum.}\Cell{4.5}{0}{0}{Can increase h.}}
+\Wrow{\Cell{3.3}{0}{0}{Extra storage}\Cell{4.2}{0}{0}{One grid queue and cost array.}\Cell{4.0}{0}{0}{No additional frontier.}\Cell{4.5}{0}{0}{Heap, distance and first-step arrays.}}
+\Wendtable
+\Wsubhead{The cost of sharing}
+\Wpara{Let V be the eligible cells, E the edges and k the number of requests. After the common mask, the BFS pass costs O(V + E) and k next-step queries cost O(k). A* can examine a small fraction of a map. In this implementation each request resets a distance array and uses a binary heap. Across k requests the worst-case search cost grows with k.}
+\Wpara{Both planners still scan the grid to find a permitted target. During movement they may search again for the cell nearest each shadow. Each timed batch combines one refresh with a specified number of waypoint queries. It excludes continuous steering, drawing and the per-enemy nearest-cell scan.}
+\Wsubhead{Prediction}
+\Wpara{A shared field should become more attractive as simultaneous requests increase. A single target close to one pursuer could favour A*. The test compares these implementations under specified loads and checks static optimality independently of speed.}
+\EndReportPage

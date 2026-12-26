@@ -1,0 +1,13 @@
+% Printed page 28
+\ReportPage{Acknowledgements}
+\Wchapter{ch8}{Acknowledgements}
+\Wpara{I thank Zhang Chaoli for teaching AI Programming and Practice at Wenzhou University. The course project gave me an opportunity to study how a decision that looks simple on a game screen depends on search, geometry and the order in which the program evaluates its rules.}
+\Wsubhead{Use of AI assistance}
+\Wpara{ChatGPT and Codex assisted with game development, writing and running Java tests, implementing the comparison policies, analysing the measurements, preparing figures and drafting and typesetting the English report. This assistance extended to debugging the Journey shortcut and preparing the scripts that reproduce the results. The project is an AI-assisted submission.}
+\Wsubhead{How the evidence was produced}
+\Wpara{The game uses deterministic rules and graph search during play. The comparison policies run in a test harness. A script supplies movement commands to the Keeper. No human participants took part in the reported experiments. The results describe those commands and the sampled starting positions.}
+\Wpara{The screenshots come from the JavaFX renderer. To show particular branches of the game, the capture code sets positions, items and progress before drawing. A blank local status suppresses the test label. For Figure 4-6 I fixed the position of one ingredient and removed random pickups so the lantern and prompt remain visible. They do not measure how long it would take a player to reach that state.}
+\Wsubhead{How to check an individual claim}
+\Wpara{Consider the first row of moving.csv. On Lantern Square, seed 20261223 starts the Keeper at cell 2857 and the two shadows at cells 580 and 2572. With the lamp off and BFS active, the nearest initial approach takes nine steps. The first strike occurs after 4.10 seconds. Health reaches zero at 12.65 seconds.}
+\Wpara{The next five records reuse the same start. The difference between the two BFS health values is one observation in the paired lamp comparison. The other planners give separate contrasts against BFS. This grouping prevents a single set of starting positions from contributing six independent observations to the uncertainty estimates.}
+\EndReportPage

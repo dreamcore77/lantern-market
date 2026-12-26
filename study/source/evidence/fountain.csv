@@ -1,0 +1,5 @@
+sprint,via,elapsed,remaining,hp
+false,false,5.000,164.250,100
+false,true,2.875,31.475,100
+true,false,5.000,164.250,100
+true,true,1.925,31.471,100
