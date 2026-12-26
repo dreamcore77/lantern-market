@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — Lumenfall in 3D (2026-12-14)
+
+- Added a ground-level perspective camera with first- and third-person modes, keyboard and mouse look, and collision-aware follow distance.
+- Rebuilt scenery and actors as 3D models across eight maps. Added a skyline, animated collectibles, lamp lighting, safe rings and directional shadow warnings.
+- Adjusted walking and chase speed for street-level exploration. New expeditions wait for the first movement before starting the clock.
+- Added camera persistence and a more precise order counter for Nori. Bundled Three.js r169 with its MIT license.
+
+
 ## 0.8.0 — Shelter in the light (2026-11-08)
 
 - Lit lamps create visible safe circles. Shadows route around them and retreat from newly lit areas; only lighting every lamp banishes the monsters.

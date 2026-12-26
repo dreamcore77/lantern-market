@@ -69,7 +69,7 @@ function walk(g, id) {
         dy = p.y - g.player.y;
       // Navigation uses the same movement system and advances actual game time.
       moveWithCollisions(g.player, dx, dy, g.world);
-      g.update(Math.hypot(dx, dy) / 180, {});
+      g.update(Math.hypot(dx, dy) / 110, {});
       assert.ok(canStand(g.player, g.player.x, g.player.y, g.world));
     }
     if (findInteraction(g.player, g.world)?.id === id) return;
@@ -205,7 +205,7 @@ test("sprinting consumes stamina, recovers, and pause freezes all clocks", () =>
   const g = new Adventure();
   g.update(0.1, { KeyD: true, ShiftLeft: true });
   assert.ok(g.stamina < 100);
-  assert.equal(g.player.speed, 270);
+  assert.equal(g.player.speed, 165);
   g.update(0.2, {});
   assert.equal(g.stamina, 100);
   g.paused = true;

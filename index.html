@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A eight-level adventure. Restore lanterns, chase fireflies, craft gifts and bring a night market back to life."
+      content="A ground-level 3D adventure across eight evenings. Restore lanterns, chase fireflies, craft gifts and bring a night market back to life."
     />
-    <title>Lantern Market · Small Lights Adventure</title>
+    <title>Lantern Market 3D · Small Lights Adventure</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="css/styles.css?v=0.8.0" />
+    <link rel="stylesheet" href="css/styles.css?v=0.9.0" />
   </head>
   <body>
     <main class="game-page">
@@ -17,7 +17,7 @@
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">✧</span>
           <div>
-            <p class="eyebrow">A LITTLE LIGHT GOES A LONG WAY</p>
+            <p class="eyebrow">LUMENFALL &nbsp; / &nbsp; 3D ADVENTURE</p>
             <h1>
               Lantern Market <span>/</span>
               <small id="levelTitle">Small Lights Adventure</small>
@@ -71,9 +71,15 @@
                 width="1120"
                 height="720"
                 tabindex="0"
-                aria-label="Explore with WASD or arrow keys. Hold Shift to sprint. Press E near an object or neighbor."
+                aria-label="Drag to look around. V changes view. Explore with WASD or arrow keys. Hold Shift to sprint. Press E near an object or neighbor."
                 >Canvas support is needed to play.</canvas
               >
+              <div class="wayfinding" id="direction" hidden>
+                <i>↑</i><span></span>
+              </div>
+              <div class="wayfinding" id="danger" hidden>
+                <i>↑</i><span></span>
+              </div>
               <div class="scene-caption">
                 <span class="location-dot"></span
                 ><span id="sceneCaption"
@@ -127,8 +133,9 @@
           <div class="controls">
             <span><kbd>W A S D</kbd> or <kbd>↑ ↓ ← →</kbd> Walk</span
             ><span><kbd>E</kbd> Interact</span
-            ><span><kbd>I</kbd> Inventory</span><span><kbd>F3</kbd> Debug</span
-            ><span class="session-note">Autosaves in this browser</span>
+            ><span>Drag or <kbd>J L</kbd> Look</span
+            ><span><kbd>V</kbd> View</span
+            ><span class="session-note">Double-click to capture mouse</span>
           </div>
         </section>
         <aside class="sidebar" aria-label="Objectives and stall supplies">

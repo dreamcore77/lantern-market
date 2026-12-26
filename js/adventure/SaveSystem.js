@@ -41,6 +41,17 @@ export function parseSave(text) {
       !num(r.player.y, 720)
     )
       return null;
+    if (
+      r.view !== undefined &&
+      (!r.view ||
+        !Number.isFinite(r.view.yaw) ||
+        Math.abs(r.view.yaw) > Math.PI ||
+        !Number.isFinite(r.view.tilt) ||
+        r.view.tilt < -0.48 ||
+        r.view.tilt > 0.67 ||
+        typeof r.view.first !== "boolean")
+    )
+      return null;
     const cap = p.upgrades.satchel ? 15 : 9;
     if (
       !counts(r.bag, ITEM_IDS, cap) ||

@@ -26,6 +26,11 @@ export function updatePlayer(player, keys, dt, world) {
   if (!length) return;
   dx /= length;
   dy /= length;
+  const angle = keys.cameraYaw ?? 0;
+  [dx, dy] = [
+    dx * Math.cos(angle) - dy * Math.sin(angle),
+    dx * Math.sin(angle) + dy * Math.cos(angle),
+  ];
   player.facing = { x: dx, y: dy };
   const before = { x: player.x, y: player.y };
   moveWithCollisions(

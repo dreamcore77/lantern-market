@@ -1,3 +1,4 @@
+import { newView } from "../three/Camera.js";
 import { Game } from "../core/Game.js";
 import { Inventory } from "../systems/InventorySystem.js";
 import { createPlayer, updatePlayer } from "../entities/Player.js";
@@ -44,6 +45,11 @@ export class Adventure extends Game {
     this.levelIndex = index;
     this.world = createLevelWorld(index);
     this.player = createPlayer(this.world.width);
+    this.view = newView();
+    this.player.facing = {
+      x: Math.sin(this.view.yaw),
+      y: -Math.cos(this.view.yaw),
+    };
     this.inventory = new Inventory(this.profile.upgrades.satchel ? 15 : 9);
     this.storage = Object.fromEntries(ITEM_IDS.map((id) => [id, 0]));
     this.discovered = new Set();
@@ -151,9 +157,11 @@ export class Adventure extends Game {
         return [
           light,
           {
-            label: "Make something wonderful",
+            label: "Prepare 2 teas and 1 jam",
             hint: "Craft 2 teas and 1 jam for Nori.",
-            value: Math.min(this.crafted, 3),
+            value: this.delivered
+              ? 3
+              : Math.min(2, this.products.tea) + Math.min(1, this.products.jam),
             max: 3,
           },
           {
@@ -249,7 +257,7 @@ export class Adventure extends Game {
           Math.hypot(a.x - this.player.x, a.y - this.player.y) -
           Math.hypot(b.x - this.player.x, b.y - this.player.y),
       )[0];
-    if (this.level.type === "tea") {
+    if (this.level.type === "tea" && !this.delivered && this.litCount === 3) {
       if (this.products.tea >= 2 && this.products.jam >= 1)
         return {
           text: "Take the tea and jam to Nori",
@@ -278,7 +286,7 @@ export class Adventure extends Game {
           text: `Bring ${RECIPES[visitor.order].name} to ${visitor.name}`,
           target: visitor,
         };
-      if (this.level.type === "market")
+      if (this.level.type === "market" && this.litCount === 3)
         return {
           text: "Check the orders board, then craft at the worktable",
           target: this.world.interactables.find((t) => t.kind === "craft"),
@@ -307,7 +315,17 @@ export class Adventure extends Game {
         };
       return {
         text: "Bring back another memory lantern",
-        target: nearest(this.world.lanterns.filter((l) => !l.isLit)),
+        target: nearest(
+          this.world.lanterns.filter(
+            (l) =>
+              !l.isLit &&
+              !(
+                l.id === "river" &&
+                this.level.type === "beacon" &&
+                this.signalCount < 3
+              ),
+          ),
+        ),
       };
     }
     const fly = nearest(
@@ -340,7 +358,7 @@ export class Adventure extends Game {
     );
     if (this.stamina === 0) this.sprintExhausted = true;
     this.player.speed =
-      180 * (this.profile.upgrades.boots ? 1.2 : 1) * (sprint ? 1.5 : 1);
+      110 * (this.profile.upgrades.boots ? 1.2 : 1) * (sprint ? 1.5 : 1);
     updatePlayer(this.player, keys, dt, this.world);
     for (const t of this.world.interactables)
       if (t.kind === "firefly" && !t.done) {
@@ -585,6 +603,7 @@ export class Adventure extends Game {
         index: this.levelIndex,
         time: this.time,
         player: { x: this.player.x, y: this.player.y },
+        view: { ...this.view },
         bag: { ...this.inventory.counts },
         storage: { ...this.storage },
         products: { ...this.products },
@@ -615,6 +634,13 @@ export class Adventure extends Game {
     this.startLevel(snapshot.run.index);
     const r = snapshot.run;
     this.time = r.time;
+    if (r.view) {
+      this.view = { ...r.view };
+      this.player.facing = {
+        x: Math.sin(this.view.yaw),
+        y: -Math.cos(this.view.yaw),
+      };
+    }
     Object.assign(this.inventory.counts, r.bag);
     Object.assign(this.storage, r.storage);
     Object.assign(this.products, r.products);

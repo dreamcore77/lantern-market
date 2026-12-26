@@ -38,7 +38,7 @@ export const UPGRADES = [
     id: "lens",
     name: "Firefly lens",
     cost: 35,
-    description: "Interact from 14 pixels farther away.",
+    description: "Reach objects from a little farther away.",
   },
 ];
 export const CHAPTERS = [
@@ -65,7 +65,7 @@ export const LEVELS = [
     map: 0,
     intro:
       "Sable left you the keys to a sleeping market. Relight its memory lanterns and fill the shelves. Somewhere in the square, two forgotten memories are waiting.",
-    hint: "Walk close and press E. Your stall is at the bottom center. Store three of every ingredient.",
+    hint: "Walk close and press E. Look for the striped stall on the south side. Approach its counter from the fence. Store three of every ingredient.",
     outro:
       "The first light travels from window to window. Beyond the square, a little golden flicker is calling you.",
     type: "gather",

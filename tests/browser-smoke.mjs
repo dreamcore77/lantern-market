@@ -39,7 +39,15 @@ const browser = await chromium.launch({
   ...(process.env.CHROMIUM_EXECUTABLE
     ? { executablePath: process.env.CHROMIUM_EXECUTABLE }
     : {}),
-  args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  args: [
+    "--disable-gpu-compositing",
+    "--disable-accelerated-2d-canvas",
+    "--enable-unsafe-swiftshader",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+  ],
 });
 const context = await browser.newContext({
     viewport: { width: 1440, height: 1050 },
@@ -198,10 +206,27 @@ try {
   check(
     "native fullscreen fits the canvas, keeps help usable and returns to play",
   );
+  assert.ok(
+    await state(
+      () => !!document.querySelector("#gameCanvas").getContext("webgl2"),
+    ),
+  );
+  const initialYaw = await state(() => qaGame.view.yaw);
+  await page.keyboard.down("l");
+  await page.waitForFunction((a) => qaGame.view.yaw > a + 0.2, initialYaw);
+  await page.keyboard.up("l");
+  await page.keyboard.press("v");
+  assert.ok(await state(() => qaGame.view.first));
+  await page.keyboard.press("v");
+  assert.equal(await state(() => qaGame.view.first), false);
+  await state(() => {
+    qaGame.view.yaw = 0;
+  });
+  check("WebGL 2, keyboard camera rotation and first/third person switching");
   const x = await state(() => qaGame.player.x);
   await page.keyboard.down("Shift");
   await page.keyboard.down("d");
-  await page.waitForTimeout(250);
+  await page.waitForFunction((x) => qaGame.player.x > x + 32, x);
   await page.keyboard.up("d");
   await page.keyboard.up("Shift");
   assert.ok(await state(() => qaGame.stamina < 100));
@@ -215,7 +240,7 @@ try {
     qaGame.player.y = 500;
   });
   await page.keyboard.down("ArrowRight");
-  await page.waitForTimeout(250);
+  await page.waitForFunction(() => qaGame.player.x >= 301);
   await page.keyboard.up("ArrowRight");
   assert.ok(await state(() => qaGame.player.x <= 305));
   check("keyboard movement respects collision");
@@ -236,6 +261,8 @@ try {
   );
   await act("pickup-0");
   assert.equal(await page.locator("#bag-emberleaf").textContent(), "1");
+  await page.keyboard.press("v");
+  const savedView = await state(() => ({ ...qaGame.view }));
   const savedX = await state(() => qaGame.player.x);
   await page.reload();
   await bind();
@@ -244,7 +271,8 @@ try {
   assert.equal(await state(() => qaGame.litCount), 1);
   assert.equal(await state(() => qaGame.inventory.counts.emberleaf), 1);
   assert.equal(await state(() => qaGame.player.x), savedX);
-  check("refresh restores position, lantern and inventory");
+  assert.deepEqual(await state(() => qaGame.view), savedView);
+  check("refresh restores camera, position, lantern and inventory");
   await act("river");
   assert.equal(await state(() => qaGame.shadows.length), 2);
   await act("garden");
@@ -516,14 +544,12 @@ try {
         const prompt = document.querySelector("#interactionPrompt");
         const promptFits =
           prompt.hidden || prompt.getBoundingClientRect().bottom < bar.top;
-        const table = qaGame.world.interactables.find(
-          (t) => t.kind === "craft",
-        );
-        const tableClear =
-          !table ||
-          bar.top > canvas.top + ((table.y + 22) / 720) * canvas.height;
+        const aspectMatches =
+          Math.abs(
+            canvas.width / canvas.height - gameCanvas.width / gameCanvas.height,
+          ) < 0.02;
         return (
-          tableClear &&
+          aspectMatches &&
           bar.width <= 252.1 &&
           iconsFit &&
           promptFits &&

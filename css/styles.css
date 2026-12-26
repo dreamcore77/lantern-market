@@ -1682,3 +1682,110 @@ body.game-expanded {
 #gameViewport:is(:fullscreen, .expanded-game) > .status-message:empty {
   display: none;
 }
+
+/* The renderer uses the canvas's measured aspect ratio in both views. */
+.game-page {
+  max-width: 1640px;
+  padding: 18px 2.4vw 0;
+}
+.page-header {
+  margin-bottom: 16px;
+}
+#gameCanvas {
+  cursor: grab;
+  touch-action: none;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+#gameCanvas:active {
+  cursor: grabbing;
+}
+.world-view {
+  aspect-ratio: 16/9;
+}
+#gameViewport:is(:fullscreen, .expanded-game) .world-view {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.scene-caption {
+  display: none;
+}
+.wayfinding {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  border: 1px solid #e8c98655;
+  color: #ffe2a1;
+  background: #0d192bd9;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.wayfinding i {
+  font: bold 19px/19px Arial;
+  display: inline-block;
+  text-align: center;
+  width: 18px;
+}
+#danger {
+  left: auto;
+  right: 16px;
+  color: #ffb5ab;
+  border-color: #faa59466;
+}
+#danger.safe {
+  color: #adefc9;
+  border-color: #adefc966;
+}
+#gameViewport:is(:fullscreen, .expanded-game) #danger {
+  top: 46px;
+}
+#gameViewport:is(:fullscreen, .expanded-game) > .status-message {
+  top: auto;
+  bottom: 103px;
+}
+.graphics-error {
+  padding: 10vh 6vw;
+}
+@media (max-width: 820px) {
+  .world-view {
+    aspect-ratio: 1.55;
+  }
+  .wayfinding {
+    font-size: 10px;
+    left: 6px;
+    top: 6px;
+    padding: 4px 7px;
+    gap: 3px;
+  }
+  #danger {
+    right: 6px;
+  }
+  .session-note {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .world-view {
+    aspect-ratio: 1.2;
+  }
+  .wayfinding {
+    max-width: 54%;
+  }
+  .world-view .interaction-prompt {
+    font-size: 10px;
+    max-width: 96%;
+    white-space: normal;
+    width: max-content;
+  }
+}
+.wayfinding[hidden],
+.wayfinding i[hidden] {
+  display: none;
+}

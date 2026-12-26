@@ -188,7 +188,7 @@ export function updateShadows(game, dt) {
     if (d > 0 && (fleeing || darkRoute(game, s, target))) {
       const travel = Math.min(
         d,
-        (fleeing ? 145 : 68 + game.levelIndex * 3) * dt,
+        (fleeing ? 108 : 39 + game.levelIndex * 1.65) * dt,
       );
       moveWithCollisions(
         s,

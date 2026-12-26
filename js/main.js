@@ -1,5 +1,6 @@
 import { Adventure } from "./adventure/Adventure.js";
-import { AdventureRenderer } from "./adventure/AdventureRenderer.js";
+import { WorldRenderer } from "./three/WorldRenderer.js";
+import { attachLook, lookKeys } from "./three/Camera.js";
 import { AdventureInterface } from "./adventure/AdventureInterface.js";
 import { SaveSystem } from "./adventure/SaveSystem.js";
 import { keys, setupInput } from "./core/Input.js";
@@ -17,11 +18,15 @@ try {
 export const saves = new SaveSystem(storage);
 const saved = saves.load();
 if (saved) game.restore(saved);
-const renderer = new AdventureRenderer(
-  canvas,
-  document.querySelector("#miniMap"),
-  game.world,
-);
+let renderer;
+try {
+  renderer = new WorldRenderer(canvas, document.querySelector("#miniMap"));
+} catch (error) {
+  document.querySelector(".game-page").innerHTML =
+    '<section class="graphics-error"><h1>Lantern Market needs WebGL 2</h1><p>Open the game in Chrome or Edge with graphics acceleration enabled, then reload. Your existing save is safe.</p><button onclick="location.reload()">Try again</button></section>';
+  throw error;
+}
+const releaseLook = attachLook(canvas, game);
 const ui = new AdventureInterface(),
   audio = new Audio(),
   dialog = document.querySelector("#adventureDialog");
@@ -34,6 +39,7 @@ let previousTime = null,
 const resetInput = setupInput({
   onReset: () => {
     previousTime = null;
+    releaseLook();
   },
   onInteract: () => {
     const result = game.act();
@@ -199,6 +205,9 @@ document
     button.textContent = enabled ? "Sound on" : "Sound off";
     button.setAttribute("aria-pressed", String(enabled));
   });
+window.addEventListener("blur", () => {
+  if (started && !game.paused && !dialog.open) togglePause();
+});
 window.addEventListener("pagehide", () => {
   if (started) saves.save(game);
 });
@@ -209,7 +218,22 @@ function frame(now) {
   const elapsed = previousTime === null ? 0 : (now - previousTime) / 1000;
   previousTime = now;
   const dt = Math.max(0, Math.min(elapsed, 0.05));
-  game.update(dt, keys);
+  lookKeys(game, keys, dt);
+  // A fresh arrival can look around before taking the first step.
+  const walking =
+    keys.KeyW ||
+    keys.KeyA ||
+    keys.KeyS ||
+    keys.KeyD ||
+    keys.ArrowUp ||
+    keys.ArrowDown ||
+    keys.ArrowLeft ||
+    keys.ArrowRight;
+  if (!game.paused)
+    game.update(walking || game.time > 0 ? dt : 0, {
+      ...keys,
+      cameraYaw: game.view.yaw,
+    });
   checkDeath();
   renderer.draw(game);
   ui.update(game, saves.status);
